@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fold &amp; Cut · Support</title>
+<meta name="description" content="Help and contact for the Fold &amp; Cut puzzle game.">
+<link rel="icon" href="../icon.png">
+<style>
+  :root { --bg: #efe6d4; --panel: #fbf7ee; --ink: #1b1a17; --muted: #6f665a; --line: #dccfb6; --accent: #c23a1d; --sum: #f3d9cf; --sum-ink: #7a2410; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 Georgia, "Iowan Old Style", "Times New Roman", serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 32px 16px 64px; }
+  header { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+  header img { width: 56px; height: 56px; border-radius: 13px; flex: none; box-shadow: 0 1px 4px rgba(0,0,0,.14); }
+  h1 { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 900; letter-spacing: -.5px; }
+  .sub { color: var(--muted); font-weight: 600; font-size: 14px; }
+  .sub a { color: inherit; }
+  nav { display: flex; gap: 6px; margin: 20px 0 24px; flex-wrap: wrap; }
+  nav button { border: 0; border-radius: 999px; padding: 8px 14px; background: var(--panel); color: var(--ink);
+    font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: inset 0 0 0 2px var(--line); }
+  nav button[aria-pressed="true"] { background: var(--accent); color: #fff; box-shadow: none; }
+  .card { background: var(--panel); border-radius: 4px; padding: 8px 22px 18px; box-shadow: 0 1px 0 rgba(31,42,68,.06); }
+  h2 { font-size: 19px; font-weight: 900; margin: 22px 0 6px; }
+  p, li { margin: 6px 0; }
+  a { color: var(--accent); font-weight: 700; }
+  footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 24px; }
+  [data-lang] { display: none; }
+  [data-lang].on { display: block; }
+  details { border-top: 1px solid var(--line); padding: 10px 0; }
+  details:first-of-type { border-top: 0; }
+  summary { font-weight: 800; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--accent); font-weight: 900; }
+  details[open] summary::after { content: '−'; }
+  details p { margin: 8px 0 2px; }
+  .contact { display: inline-block; margin: 6px 0 4px; padding: 10px 16px; border-radius: 12px; background: var(--accent); color: #fff; text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="../icon.png" alt="">
+    <div>
+      <h1 id="title">Support</h1>
+      <div class="sub"><a href="../">Fold &amp; Cut</a> · Little Lemma</div>
+    </div>
+  </header>
+
+  <nav aria-label="Language">
+    <button data-set="en">English</button>
+    <button data-set="tr">Türkçe</button>
+    <button data-set="fr">Français</button>
+  </nav>
+
+  <article class="card" data-lang="en" lang="en">
+    <h2>Contact</h2>
+    <p>Found a bug, have an idea, or stuck on a level? Write to us, we usually reply within a few days. The quickest way is Settings → Report a problem in the app: it adds the app version and level for you.</p>
+    <a class="contact" href="mailto:littlelemmastudio@gmail.com?subject=Fold%20%26%20Cut">littlelemmastudio@gmail.com</a>
+    <h2>Frequently asked questions</h2>
+    <details><summary>How do I play?</summary><p>Hold any point of the paper and drag it where you want it to go: the paper folds. Fold as many times as you like, then switch to Cut and draw one straight line through all the layers. The paper unfolds; if the piece matches the target exactly, you pass the level. Tip: the shape is printed on the paper and folds with it, so bring all of its edges onto a single line. In the app: Settings → How to play.</p></details>
+    <details><summary>Made a wrong fold?</summary><p>Grab the last flap and pull it back, or tap Undo.</p></details>
+    <details><summary>How do stars work?</summary><p>The ★★★ number under the fold counter is the fewest folds the level needs. Solve it in that many folds for ★★★, one more for ★★, otherwise ★. You can replay any level to improve.</p></details>
+    <details><summary>What are the special chapters?</summary><p>Some chapters add a rule: the shape is not drawn on the paper, the paper only folds along its creases, thick card holds only a few layers, pins keep part of the sheet on the table, papers come in other shapes, or each sheet is the piece you cut before. A short card explains each rule the first time.</p></details>
+    <details><summary>How do hints work?</summary><p>You get 3 free hints for the whole game. After that, you can watch a short video for another one. If no video is available, no hint is given.</p></details>
+    <details><summary>What are papers?</summary><p>Papers change only the look: graph paper, newspaper, foil, polka dot and more. They unlock as you collect stars, and gold leaf is for collecting every star. Choose one at the top of the chapter map.</p></details>
+    <details><summary>Ads</summary><p>All levels are free. Ads appear only now and then between levels (never during play, never in the first chapter), plus optional videos for extra hints.</p></details>
+    <details><summary>How do I change my ad privacy choices?</summary><p>Personalized ads depend on iOS tracking permission: iOS Settings → Privacy &amp; Security → Tracking. In the EEA, UK and Switzerland you can also change your choices in the app: Settings → Privacy choices.</p></details>
+    <details><summary>I got a new phone or reinstalled the app. Where is my progress?</summary><p>Progress is stored only on your device. If you restore your new device from a backup, your progress comes back with it. Deleting the app without a backup deletes your progress.</p></details>
+    <details><summary>How do I start over?</summary><p>Settings → Reset progress. This clears your stars; language, sound and vibration settings stay.</p></details>
+    <h2>Privacy</h2>
+    <p><a href="../privacy/#en">Read the privacy policy →</a></p>
+  </article>
+
+  <article class="card" data-lang="tr" lang="tr">
+    <h2>İletişim</h2>
+    <p>Bir hata mı buldun, bir fikrin mi var ya da bir bölümde mi takıldın? Bize yaz, genellikle birkaç gün içinde cevap veriyoruz. En kolayı oyundaki Ayarlar → Sorun bildir: uygulama sürümünü ve bölümü senin yerine ekler.</p>
+    <a class="contact" href="mailto:littlelemmastudio@gmail.com?subject=Fold%20%26%20Cut">littlelemmastudio@gmail.com</a>
+    <h2>Sık sorulan sorular</h2>
+    <details><summary>Nasıl oynanır?</summary><p>Kâğıdın bir yerini tut, götürmek istediğin yere sürükle: kâğıt katlanır. İstediğin kadar katla, sonra Kes'e geç ve bütün katlardan geçen tek bir düz çizgi çek. Kâğıt açılır; çıkan parça hedefe birebir uyarsa seviye geçilir. İpucu: şekil kâğıda basılı ve kâğıtla birlikte katlanır; bütün kenarlarını tek bir çizgiye getir. Oyunda: Ayarlar → Nasıl oynanır?</p></details>
+    <details><summary>Yanlış mı katladın?</summary><p>Son kanadı tutup geri çek ya da Geri al'a bas.</p></details>
+    <details><summary>Yıldızlar nasıl çalışıyor?</summary><p>Katlama sayacının altındaki ★★★ sayısı, seviyenin en az kaç katlamayla çözülebileceğidir. O kadar katlamayla çözersen ★★★, bir fazlasıyla ★★, daha fazlasıyla ★ alırsın. Her seviyeyi yeniden oynayıp yıldızını artırabilirsin.</p></details>
+    <details><summary>Özel bölümler neler?</summary><p>Bazı bölümler bir kural ekler: şekil kâğıda çizili değildir, kâğıt yalnız hazır izlerinden katlanır, kalın karton ancak birkaç katı kaldırır, raptiyeler kâğıdın bir yerini masaya tutturur, kâğıt başka biçimdedir ya da her kâğıt bir öncekinde kestiğin parçadır. Her kuralı ilk seferde kısa bir kart anlatır.</p></details>
+    <details><summary>İpuçları nasıl çalışıyor?</summary><p>Bütün oyun için 3 ücretsiz ipucun var. Sonra kısa bir video izleyip bir ipucu daha alabilirsin. Video yoksa ipucu verilmez.</p></details>
+    <details><summary>Kâğıtlar ne işe yarar?</summary><p>Kâğıtlar yalnız görünüşü değiştirir: kareli defter, gazete, folyo, puantiyeli ve dahası. Yıldız topladıkça açılır; altın varak bütün yıldızları toplayana. Bölüm haritasının tepesinden seçilir.</p></details>
+    <details><summary>Reklamlar</summary><p>Bütün seviyeler ücretsiz. Reklamlar yalnız arada bir, seviyeler arasında çıkar (oynarken asla, ilk bölümde hiç); bir de fazladan ipucu için isteğe bağlı videolar var.</p></details>
+    <details><summary>Reklam gizlilik tercihlerimi nasıl değiştiririm?</summary><p>Kişiselleştirilmiş reklamlar iOS izleme iznine bağlıdır: iOS Ayarlar → Gizlilik ve Güvenlik → İzleme. AB, Birleşik Krallık ve İsviçre'de oyundan da değiştirebilirsin: Ayarlar → Gizlilik seçenekleri.</p></details>
+    <details><summary>Yeni telefon aldım ya da uygulamayı yeniden yükledim. İlerlemem nerede?</summary><p>İlerleme yalnızca cihazında saklanır. Yeni cihazını yedekten geri yüklersen ilerlemen de geri gelir. Yedek olmadan uygulamayı silmek ilerlemeyi de siler.</p></details>
+    <details><summary>Baştan nasıl başlarım?</summary><p>Ayarlar → İlerlemeyi sıfırla. Yıldızların silinir; dil, ses ve titreşim ayarların kalır.</p></details>
+    <h2>Gizlilik</h2>
+    <p><a href="../privacy/#tr">Gizlilik politikasını oku →</a></p>
+  </article>
+
+  <article class="card" data-lang="fr" lang="fr">
+    <h2>Contact</h2>
+    <p>Un bug, une idée, ou bloqué sur un niveau ? Écrivez-nous, nous répondons généralement en quelques jours. Le plus simple : Réglages → Signaler un problème dans l’application, qui ajoute la version et le niveau pour vous.</p>
+    <a class="contact" href="mailto:littlelemmastudio@gmail.com?subject=Fold%20%26%20Cut">littlelemmastudio@gmail.com</a>
+    <h2>Questions fréquentes</h2>
+    <details><summary>Comment jouer ?</summary><p>Prenez un point du papier et faites-le glisser là où vous voulez : le papier se plie. Pliez autant que vous voulez, puis passez à Couper et tracez une seule ligne droite à travers toutes les couches. Le papier se déplie ; si la pièce correspond exactement à la cible, le niveau est réussi. Astuce : la forme est imprimée sur le papier et se plie avec lui, amenez tous ses bords sur une seule ligne. Dans l’app : Réglages → Comment jouer.</p></details>
+    <details><summary>Un mauvais pli ?</summary><p>Attrapez le dernier rabat et ramenez-le, ou touchez Annuler.</p></details>
+    <details><summary>Comment fonctionnent les étoiles ?</summary><p>Le nombre ★★★ sous le compteur de plis est le minimum de plis du niveau. Atteignez-le pour ★★★, un pli de plus pour ★★, sinon ★. Vous pouvez rejouer chaque niveau pour faire mieux.</p></details>
+    <details><summary>Quels sont les chapitres spéciaux ?</summary><p>Certains chapitres ajoutent une règle : la forme n’est pas dessinée, le papier ne se plie que sur ses marques, un carton épais ne supporte que quelques couches, des punaises fixent une partie de la feuille à la table, le papier a une autre forme, ou chaque feuille est la pièce coupée avant. Une courte carte explique chaque règle la première fois.</p></details>
+    <details><summary>Comment fonctionnent les indices ?</summary><p>Vous avez 3 indices gratuits pour tout le jeu. Ensuite, regardez une courte vidéo pour en obtenir un autre. Sans vidéo disponible, pas d’indice.</p></details>
+    <details><summary>À quoi servent les papiers ?</summary><p>Les papiers ne changent que l’apparence : quadrillé, journal, alu, à pois et plus encore. Ils se débloquent avec les étoiles ; la feuille d’or récompense toutes les étoiles. Choisissez-le en haut de la carte des chapitres.</p></details>
+    <details><summary>Publicités</summary><p>Tous les niveaux sont gratuits. Les publicités n’apparaissent que de temps en temps entre deux niveaux (jamais pendant le jeu, jamais au premier chapitre), plus des vidéos facultatives pour des indices.</p></details>
+    <details><summary>Comment modifier mes choix de confidentialité publicitaire ?</summary><p>Les publicités personnalisées dépendent de l’autorisation de suivi d’iOS : Réglages iOS → Confidentialité et sécurité → Suivi. Dans l’EEE, au Royaume-Uni et en Suisse, vous pouvez aussi les modifier dans l’app : Réglages → Choix de confidentialité.</p></details>
+    <details><summary>Nouveau téléphone ou app réinstallée : où est ma progression ?</summary><p>La progression est stockée uniquement sur votre appareil. Si vous restaurez le nouvel appareil depuis une sauvegarde, elle revient avec. Supprimer l’app sans sauvegarde efface la progression.</p></details>
+    <details><summary>Comment recommencer de zéro ?</summary><p>Réglages → Réinitialiser la progression. Vos étoiles sont effacées ; la langue, le son et les vibrations sont conservés.</p></details>
+    <h2>Confidentialité</h2>
+    <p><a href="../privacy/#fr">Lire la politique de confidentialité →</a></p>
+  </article>
+
+  <footer>© 2026 Little Lemma</footer>
+</main>
+<script>
+  const TEXT = { en: 'Support', tr: 'Destek', fr: 'Assistance' };
+  function show(l) {
+    if (!TEXT[l]) l = 'en';
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-lang]').forEach(a => a.classList.toggle('on', a.dataset.lang === l));
+    document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === l));
+    document.getElementById('title').textContent = TEXT[l];
+    document.title = 'Fold & Cut · ' + TEXT[l];
+  }
+  document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
+    show(b.dataset.set);
+    history.replaceState(null, '', '#' + b.dataset.set);
+  }));
+  // #tr / #fr ile açılırsa o dil; yoksa tarayıcı dili; yoksa İngilizce
+  const fromHash = location.hash.slice(1);
+  const fromBrowser = (navigator.languages || [navigator.language || 'en']).map(x => String(x).slice(0, 2).toLowerCase()).find(x => TEXT[x]);
+  show(TEXT[fromHash] ? fromHash : fromBrowser || 'en');
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fold &amp; Cut · Little Lemma</title>
+<meta name="description" content="Fold &amp; Cut: fold the paper as you like, then make one straight cut. A puzzle game by Little Lemma.">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --bg: #efe6d4; --panel: #fbf7ee; --ink: #1b1a17; --muted: #6f665a; --line: #dccfb6; --accent: #c23a1d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 Georgia, "Iowan Old Style", "Times New Roman", serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 40px 16px 64px; }
+  .back { color: var(--muted); font-weight: 700; font-size: 14px; text-decoration: none; }
+  header { display: flex; gap: 18px; align-items: center; margin: 18px 0 20px; }
+  header img { width: 104px; height: 104px; border-radius: 23px; box-shadow: 0 2px 8px rgba(0,0,0,.14); }
+  h1 { margin: 0; font-size: 40px; line-height: 1; font-weight: 700; font-style: italic; letter-spacing: -.5px; }
+  .by { color: var(--muted); font-weight: 700; font-size: 15px; margin-top: 4px; }
+  nav { display: flex; gap: 6px; margin: 0 0 20px; flex-wrap: wrap; }
+  nav button { border: 0; border-radius: 999px; padding: 7px 13px; background: var(--panel); color: var(--ink);
+    font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: inset 0 0 0 2px var(--line); }
+  nav button[aria-pressed="true"] { background: var(--accent); color: #fff; box-shadow: none; }
+  .card { background: var(--panel); border-radius: 4px; padding: 6px 22px 16px; }
+  ul { padding-left: 22px; } li { margin: 4px 0; }
+  .shapes { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 4px; }
+  .shapes span { border: 1.5px dashed var(--accent); color: var(--accent); padding: 3px 12px; font-size: 14px; font-weight: 700; }
+  .soon { display: inline-block; margin: 14px 0 4px; padding: 9px 15px; border-radius: 12px; background: var(--line); font-weight: 800; }
+  .links { display: flex; gap: 18px; margin-top: 18px; flex-wrap: wrap; }
+  .links a { color: var(--accent); font-weight: 800; }
+  [data-lang] { display: none; }
+  [data-lang].on { display: block; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← Little Lemma</a>
+  <header>
+    <img src="icon.png" alt="Fold &amp; Cut icon">
+    <div>
+      <h1>Fold &amp; Cut</h1>
+      <div class="by">Little Lemma</div>
+    </div>
+  </header>
+
+  <nav aria-label="Language">
+    <button data-set="en">English</button>
+    <button data-set="tr">Türkçe</button>
+    <button data-set="fr">Français</button>
+  </nav>
+
+  <section class="card" data-lang="en" lang="en">
+    <p>Fold a square of paper as many times as you like, then make a single straight cut. Unfold it: does the piece match the target? The shape is printed on the paper and folds with it, so the puzzle is in the folding, not in measuring the cut.</p>
+    <div class="shapes"><span>fold</span><span>cut once</span><span>unfold</span></div>
+    <ul>
+      <li>96 hand-made levels in 12 chapters: windows, stars, letters, a cat, a bird, islands of shapes</li>
+      <li>New rules along the way: no drawing, ready-made creases, thick card, pins, paper of other shapes, a chain where each sheet is your last piece</li>
+      <li>Stars for the fewest folds, hints when you are stuck</li>
+      <li>Papers to collect with your stars: graph paper, newspaper, foil, polka dot, gold leaf…</li>
+      <li>All levels free, supported by occasional ads</li>
+      <li>English, Türkçe, Français</li>
+    </ul>
+    <span class="soon">Coming soon to the App Store and Google Play</span>
+    <div class="links"><a href="support/#en">Support</a><a href="privacy/#en">Privacy Policy</a></div>
+  </section>
+
+  <section class="card" data-lang="tr" lang="tr">
+    <p>Kare bir kâğıdı istediğin kadar katla, sonra tek bir düz kesik at. Kâğıdı aç: çıkan parça hedefe uyuyor mu? Şekil kâğıda basılı ve kâğıtla birlikte katlanır; bulmaca kesiği tutturmakta değil, katlamada.</p>
+    <div class="shapes"><span>katla</span><span>tek kesik</span><span>aç</span></div>
+    <ul>
+      <li>12 bölümde elle tasarlanmış 96 seviye: pencereler, yıldızlar, harfler, kedi, kuş, adacıklar</li>
+      <li>Yol boyunca yeni kurallar: çizimsiz kâğıt, hazır kat izleri, kalın karton, raptiyeler, başka biçimde kâğıtlar, her kâğıdın bir öncekinin parçası olduğu zincir</li>
+      <li>En az katlamaya yıldız, takılınca ipucu</li>
+      <li>Yıldızlarla açılan kâğıtlar: kareli defter, gazete, folyo, puantiyeli, altın varak…</li>
+      <li>Bütün seviyeler ücretsiz; oyun seyrek reklamlarla destekleniyor</li>
+      <li>Türkçe, English, Français</li>
+    </ul>
+    <span class="soon">Yakında App Store'da ve Google Play'de</span>
+    <div class="links"><a href="support/#tr">Destek</a><a href="privacy/#tr">Gizlilik Politikası</a></div>
+  </section>
+
+  <section class="card" data-lang="fr" lang="fr">
+    <p>Pliez un carré de papier autant de fois que vous voulez, puis faites une seule coupe droite. Dépliez : la pièce correspond-elle à la cible ? La forme est imprimée sur le papier et se plie avec lui : le défi est dans le pliage, pas dans la précision de la coupe.</p>
+    <div class="shapes"><span>pliez</span><span>une coupe</span><span>dépliez</span></div>
+    <ul>
+      <li>96 niveaux faits main en 12 chapitres : fenêtres, étoiles, lettres, un chat, un oiseau, des îlots de formes</li>
+      <li>De nouvelles règles en chemin : sans dessin, plis marqués, carton épais, punaises, papiers d’autres formes, une chaîne où chaque feuille est votre dernière pièce</li>
+      <li>Des étoiles pour le moins de plis, des indices quand vous bloquez</li>
+      <li>Des papiers à débloquer avec vos étoiles : quadrillé, journal, alu, à pois, feuille d’or…</li>
+      <li>Tous les niveaux gratuits, financés par des publicités occasionnelles</li>
+      <li>Français, English, Türkçe</li>
+    </ul>
+    <span class="soon">Bientôt sur l’App Store et Google Play</span>
+    <div class="links"><a href="support/#fr">Assistance</a><a href="privacy/#fr">Confidentialité</a></div>
+  </section>
+</main>
+<script>
+  const LANGS = ['en', 'tr', 'fr'];
+  function show(l) {
+    if (!LANGS.includes(l)) l = 'en';
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-lang]').forEach(a => a.classList.toggle('on', a.dataset.lang === l));
+    document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === l));
+  }
+  document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
+    show(b.dataset.set);
+    history.replaceState(null, '', '#' + b.dataset.set);
+  }));
+  const fromHash = location.hash.slice(1);
+  const fromBrowser = (navigator.languages || [navigator.language || 'en']).map(x => String(x).slice(0, 2).toLowerCase()).find(x => LANGS.includes(x));
+  show(LANGS.includes(fromHash) ? fromHash : fromBrowser || 'en');
+</script>
+</body>
+</html>
