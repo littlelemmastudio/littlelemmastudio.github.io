@@ -109,5 +109,6 @@
   const fromBrowser = (navigator.languages || [navigator.language || 'en']).map(x => String(x).slice(0, 2).toLowerCase()).find(x => LANGS.includes(x));
   show(LANGS.includes(fromHash) ? fromHash : fromBrowser || 'en');
 </script>
+<script data-goatcounter="https://littlelemma.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
