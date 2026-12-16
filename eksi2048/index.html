@@ -3,113 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>−2048 · Little Lemma</title>
-<meta name="description" content="−2048: 2048 with negative tiles. A puzzle game by Little Lemma.">
+<title>−2048: 2048 with Negative Tiles · Little Lemma</title>
+<meta name="description" content="−2048 is 2048 with negative tiles. Build the matching number and crash it into the blue tile: both vanish. 100 levels, daily puzzles and classic mode. Free on Google Play.">
+<meta property="og:title" content="−2048: 2048 with Negative Tiles">
+<meta property="og:description" content="Build the matching number and crash it into the blue tile: both vanish.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://littlelemmastudio.github.io/eksi2048/">
+<meta property="og:image" content="https://littlelemmastudio.github.io/eksi2048/media/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://littlelemmastudio.github.io/eksi2048/">
 <link rel="icon" href="icon.png">
+<link rel="stylesheet" href="../vendor/fonts.css">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../game.css">
 <style>
-  :root { --bg: #fbf3e6; --panel: #ffffff; --ink: #1f2a44; --muted: #6f6a62; --line: #ecdcc4; --accent: #3878da; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #17191f; --panel: #20232b; --ink: #eef1f5; --muted: #a3a9b6; --line: #2e323c; --accent: #7fb5f8; }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink);
-    font: 17px/1.6 ui-rounded, "SF Pro Rounded", -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 680px; margin: 0 auto; padding: 40px 16px 64px; }
-  .back { color: var(--muted); font-weight: 700; font-size: 14px; text-decoration: none; }
-  header { display: flex; gap: 18px; align-items: center; margin: 18px 0 20px; }
-  header img { width: 104px; height: 104px; border-radius: 23px; box-shadow: 0 2px 8px rgba(0,0,0,.14); }
-  h1 { margin: 0; font-size: 40px; line-height: 1; font-weight: 900; letter-spacing: -1.2px; }
-  .by { color: var(--muted); font-weight: 700; font-size: 15px; margin-top: 4px; }
-  nav { display: flex; gap: 6px; margin: 0 0 20px; flex-wrap: wrap; }
-  nav button { border: 0; border-radius: 999px; padding: 7px 13px; background: var(--panel); color: var(--ink);
-    font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: inset 0 0 0 2px var(--line); }
-  nav button[aria-pressed="true"] { background: var(--accent); color: #fff; box-shadow: none; }
-  @media (prefers-color-scheme: dark) { nav button[aria-pressed="true"] { color: #17191f; } }
-  .card { background: var(--panel); border-radius: 20px; padding: 6px 22px 16px; }
-  ul { padding-left: 22px; } li { margin: 4px 0; }
-  .play { display: inline-block; margin: 14px 0 4px; padding: 11px 18px; border-radius: 12px; background: var(--accent); color: #fff; font-weight: 800; text-decoration: none; }
-  @media (prefers-color-scheme: dark) { .play { color: #17191f; } }
-  .links { display: flex; gap: 18px; margin-top: 18px; flex-wrap: wrap; }
-  .links a { color: var(--accent); font-weight: 800; }
-  [data-lang] { display: none; }
-  [data-lang].on { display: block; }
+/* the game's own colours: cream paper, warm tiles, blue negatives */
+:root{--accent:#3878da;--blue2:#7fb0f5;--t2:#fff2d3;--t4:#ffe2a0;--t8:#ffc65c;--t16:#ffa53f;--t32:#ff8a3a;--t64:#ff6f33;--navy:#1f2a44}
+body{background:#fbf3e6}
+.stage{background:linear-gradient(#ffe7c2 0%,#ffd9a6 45%,#ffc98c 70%)}
+.stage .sunc{position:absolute;left:50%;top:8%;width:min(62vw,620px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#fff4d6 0 38%,rgba(255,244,214,0) 70%)}
+.stage .rays{position:absolute;left:50%;top:calc(8% + min(31vw,310px));width:1600px;height:1600px;transform:translate(-50%,-50%);background:repeating-conic-gradient(rgba(255,255,255,.16) 0 6deg,transparent 6deg 18deg);border-radius:50%;animation:spin 90s linear infinite}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.stage .rays{animation:none}}
+.tile{display:grid;place-items:center;font-family:"DM Sans",sans-serif;font-weight:700;border-radius:18%;box-shadow:0 6px 0 rgba(0,0,0,.12),0 14px 24px -8px rgba(80,40,10,.35);color:#5a3a12}
+.tile.neg{background:var(--accent);color:#fff}
+.tile.neg.l{background:var(--blue2);color:var(--navy)}
 </style>
 </head>
 <body>
-<main>
-  <a class="back" href="../">← Little Lemma</a>
-  <header>
-    <img src="icon.png" alt="−2048 icon">
-    <div>
-      <h1>−2048</h1>
-      <div class="by">Little Lemma</div>
-    </div>
-  </header>
-
-  <nav aria-label="Language">
-    <button data-set="en">English</button>
-    <button data-set="tr">Türkçe</button>
-    <button data-set="fr">Français</button>
+<header class="bar">
+  <a class="brand" href="../"><svg viewBox="28 28 144 144" aria-hidden="true"><path d="M40 40 V160 H136" fill="none" stroke="#23413a" stroke-width="24"/><path d="M64 40 H160 V136" fill="none" stroke="#f2cf3d" stroke-width="24"/></svg><b>Little Lemma</b></a>
+  <nav class="icons" aria-label="Games">
+    <a href="./" title="−2048" aria-current="page"><img src="icon.png" alt="−2048"></a>
+    <a href="../foldandcut/" title="Fold &amp; Cut"><img src="../foldandcut/icon.png" alt="Fold &amp; Cut"></a>
   </nav>
+</header>
 
-  <section class="card" data-lang="en" lang="en">
-    <p>The 2048 you know, with a twist: every level hides <b>negative</b> tiles. Build the exact matching number and crash it into the blue tile, and both vanish. Clear the board of blue to win.</p>
-    <ul>
-      <li>100 hand-tuned levels across 10 worlds, each ending with a boss</li>
-      <li>Stars for solving in fewer moves</li>
-      <li>Classic 2048 mode included</li>
-      <li>No accounts, plays offline, Android phones and tablets</li>
-      <li>21 languages · light and dark mode</li>
-    </ul>
-    <a class="play" href="https://play.google.com/store/apps/details?id=com.littlelemmastudio.eksi2048&amp;hl=en">Get it on Google Play</a>
-    <a class="play" style="margin-left:8px;background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)" href="demo/">Play 5-Level Web Demo</a>
-    <div class="links"><a href="support/#en">Support</a><a href="privacy/#en">Privacy Policy</a></div>
+<main>
+  <section class="hero">
+    <div class="id"><img src="icon.png" alt=""><b>−2048</b></div>
+    <h1>2048, with <em>negative tiles.</em></h1>
+    <p class="lead">Every level hides blue tiles. Build the exact matching number, crash it into the blue one, and both vanish. Clear the board of blue to win.</p>
+    <div class="ctas">
+      <a class="gplay" href="https://play.google.com/store/apps/details?id=com.littlelemmastudio.eksi2048&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dgame-page" rel="noopener" aria-label="Get it on Google Play">
+        <svg viewBox="0 0 24 26" aria-hidden="true"><path d="M1.2.6C1 .9.9 1.2.9 1.7v22.6c0 .5.1.8.3 1.1L13.6 13z" fill="#00a0ff"/><path d="M1.2.6 13.6 13l4-4L3 .7C2.3.3 1.6.3 1.2.6z" fill="#00d771"/><path d="M1.2 25.4 13.6 13l4 4L3 25.3c-.7.4-1.4.4-1.8.1z" fill="#f9364c"/><path d="m17.6 9-4 4 4 4 4.3-2.5c1.2-.7 1.2-2 0-2.7z" fill="#ffc400"/></svg>
+        <span><small>Get it on</small><strong>Google Play</strong></span>
+      </a>
+    </div>
   </section>
 
-  <section class="card" data-lang="tr" lang="tr">
-    <p>Bildiğin 2048, ama bir farkla: her seviyede <b>negatif</b> taşlar var. Aynı sayıyı yapıp mavi taşa çarptır, ikisi de yok olsun. Tahtada mavi kalmayınca kazanırsın.</p>
-    <ul>
-      <li>10 dünyada, her biri bir boss'la biten, özenle ayarlanmış 100 seviye</li>
-      <li>Daha az hamleyle çözene yıldız</li>
-      <li>Klasik 2048 modu da var</li>
-      <li>Hesap yok, internetsiz oynanır, Android telefon ve tabletlerde</li>
-      <li>21 dil · açık ve koyu mod</li>
-    </ul>
-    <a class="play" href="https://play.google.com/store/apps/details?id=com.littlelemmastudio.eksi2048&amp;hl=tr">Google Play'den indir</a>
-    <a class="play" style="margin-left:8px;background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)" href="demo/">5 Seviyelik Web Demo Oyna</a>
-    <div class="links"><a href="support/#tr">Destek</a><a href="privacy/#tr">Gizlilik Politikası</a></div>
+  <section class="stage" aria-label="−2048 gameplay">
+    <div class="rays"></div><div class="sunc"></div>
+    <svg class="hills" viewBox="0 0 1200 320" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 120 C 180 60 340 150 520 100 S 860 40 1020 90 1200 70 1200 70 V320 H0Z" fill="#ffb066"/>
+      <path d="M0 190 C 220 130 380 220 600 170 S 980 120 1200 170 V320 H0Z" fill="#ff8f4a"/>
+      <path d="M0 250 C 260 200 460 280 700 240 S 1040 210 1200 240 V320 H0Z" fill="#7fb0f5"/>
+      <path d="M0 290 C 300 260 520 310 760 290 S 1060 270 1200 285 V320 H0Z" fill="#3878da"/>
+    </svg>
+    <div class="float tile" style="left:6%;top:14%;width:88px;height:88px;font-size:30px;background:var(--t4);rotate:-8deg">4</div>
+    <div class="float tile neg" style="left:15%;top:42%;width:120px;height:120px;font-size:34px;rotate:6deg;animation-delay:-2s">−32</div>
+    <div class="float tile hide-s" style="left:4%;top:62%;width:96px;height:96px;font-size:32px;background:var(--t32);color:#fff;rotate:-4deg;animation-delay:-4s">32</div>
+    <div class="float tile hide-s" style="left:26%;top:12%;width:70px;height:70px;font-size:24px;background:var(--t2);rotate:10deg;animation-delay:-1s">2</div>
+    <div class="float tile" style="right:7%;top:12%;width:110px;height:110px;font-size:28px;background:var(--t64);color:#fff;rotate:7deg;animation-delay:-3s">64</div>
+    <div class="float tile neg l" style="right:16%;top:46%;width:96px;height:96px;font-size:28px;rotate:-6deg;animation-delay:-5s">−64</div>
+    <div class="float tile neg hide-s" style="right:4%;top:66%;width:132px;height:132px;font-size:28px;rotate:5deg;animation-delay:-1.5s">−2048</div>
+    <div class="float tile hide-s" style="right:27%;top:16%;width:64px;height:64px;font-size:22px;background:var(--t8);rotate:-12deg;animation-delay:-2.5s">8</div>
+    <div class="phone"><div class="scr"><span class="isl"></span>
+      <video src="media/teaser.mp4" poster="media/teaser.jpg" autoplay muted loop playsinline aria-label="A level of −2048 being solved: 16 crashes into −16 and the board clears"></video>
+    </div></div>
   </section>
 
-  <section class="card" data-lang="fr" lang="fr">
-    <p>Le 2048 que vous connaissez, avec une nouveauté : chaque niveau cache des tuiles <b>négatives</b>. Formez exactement le même nombre et faites-le percuter la tuile bleue : les deux disparaissent. Videz le plateau de ses tuiles bleues pour gagner.</p>
-    <ul>
-      <li>100 niveaux soigneusement réglés dans 10 mondes, chacun terminé par un boss</li>
-      <li>Des étoiles pour les solutions en moins de coups</li>
-      <li>Mode 2048 Classique inclus</li>
-      <li>Sans compte, jouable hors ligne, sur téléphones et tablettes Android</li>
-      <li>21 langues · mode clair et sombre</li>
-    </ul>
-    <a class="play" href="https://play.google.com/store/apps/details?id=com.littlelemmastudio.eksi2048&amp;hl=fr">Télécharger sur Google Play</a>
-    <a class="play" style="margin-left:8px;background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)" href="demo/">Essayer la démo (5 niveaux)</a>
-    <div class="links"><a href="support/#fr">Assistance</a><a href="privacy/#fr">Confidentialité</a></div>
-  </section>
 </main>
-<script>
-  const LANGS = ['en', 'tr', 'fr'];
-  function show(l) {
-    if (!LANGS.includes(l)) l = 'en';
-    document.documentElement.lang = l;
-    document.querySelectorAll('[data-lang]').forEach(a => a.classList.toggle('on', a.dataset.lang === l));
-    document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === l));
-  }
-  document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
-    show(b.dataset.set);
-    history.replaceState(null, '', '#' + b.dataset.set);
-  }));
-  const fromHash = location.hash.slice(1);
-  const fromBrowser = (navigator.languages || [navigator.language || 'en']).map(x => String(x).slice(0, 2).toLowerCase()).find(x => LANGS.includes(x));
-  show(LANGS.includes(fromHash) ? fromHash : fromBrowser || 'en');
-</script>
+
+<footer class="foot">
+  <span>© 2026 Little Lemma</span>
+  <a href="support/">Support</a>
+  <a href="privacy/">Privacy Policy</a>
+  <span class="sp"></span>
+  <a href="https://www.youtube.com/@littlelemmastudio" rel="me noopener">YouTube</a>
+  <a href="https://www.tiktok.com/@littlelemmastudio" rel="me noopener">TikTok</a>
+  <a href="https://x.com/littlelemmadev" rel="me noopener">X</a>
+</footer>
+<script src="../site.js" defer></script>
 <script data-goatcounter="https://littlelemma.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

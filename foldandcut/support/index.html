@@ -3,119 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fold &amp; Cut · Support</title>
-<meta name="description" content="Help and contact for the Fold &amp; Cut puzzle game.">
+<title>Support · Fold &amp; Cut · Little Lemma</title>
+<meta name="description" content="Support for Fold &amp; Cut, a puzzle game by Little Lemma.">
 <link rel="icon" href="../icon.png">
-<style>
-  :root { --bg: #efe6d4; --panel: #fbf7ee; --ink: #1b1a17; --muted: #6f665a; --line: #dccfb6; --accent: #c23a1d; --sum: #f3d9cf; --sum-ink: #7a2410; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink);
-    font: 17px/1.6 Georgia, "Iowan Old Style", "Times New Roman", serif; }
-  main { max-width: 680px; margin: 0 auto; padding: 32px 16px 64px; }
-  header { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
-  header img { width: 56px; height: 56px; border-radius: 13px; flex: none; box-shadow: 0 1px 4px rgba(0,0,0,.14); }
-  h1 { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 900; letter-spacing: -.5px; }
-  .sub { color: var(--muted); font-weight: 600; font-size: 14px; }
-  .sub a { color: inherit; }
-  nav { display: flex; gap: 6px; margin: 20px 0 24px; flex-wrap: wrap; }
-  nav button { border: 0; border-radius: 999px; padding: 8px 14px; background: var(--panel); color: var(--ink);
-    font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: inset 0 0 0 2px var(--line); }
-  nav button[aria-pressed="true"] { background: var(--accent); color: #fff; box-shadow: none; }
-  .card { background: var(--panel); border-radius: 4px; padding: 8px 22px 18px; box-shadow: 0 1px 0 rgba(31,42,68,.06); }
-  h2 { font-size: 19px; font-weight: 900; margin: 22px 0 6px; }
-  p, li { margin: 6px 0; }
-  a { color: var(--accent); font-weight: 700; }
-  footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 24px; }
-  [data-lang] { display: none; }
-  [data-lang].on { display: block; }
-  details { border-top: 1px solid var(--line); padding: 10px 0; }
-  details:first-of-type { border-top: 0; }
-  summary { font-weight: 800; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: '+'; color: var(--accent); font-weight: 900; }
-  details[open] summary::after { content: '−'; }
-  details p { margin: 8px 0 2px; }
-  .contact { display: inline-block; margin: 6px 0 4px; padding: 10px 16px; border-radius: 12px; background: var(--accent); color: #fff; text-decoration: none; }
-</style>
+<link rel="stylesheet" href="../../vendor/fonts.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../doc.css">
 </head>
 <body>
-<main>
-  <header>
-    <img src="../icon.png" alt="">
-    <div>
-      <h1 id="title">Support</h1>
-      <div class="sub"><a href="../">Fold &amp; Cut</a> · Little Lemma</div>
-    </div>
-  </header>
-
-  <nav aria-label="Language">
-    <button data-set="en">English</button>
-    <button data-set="tr">Türkçe</button>
-    <button data-set="fr">Français</button>
+<header class="bar">
+  <a class="brand" href="../../"><svg viewBox="28 28 144 144" aria-hidden="true"><path d="M40 40 V160 H136" fill="none" stroke="#23413a" stroke-width="24"/><path d="M64 40 H160 V136" fill="none" stroke="#f2cf3d" stroke-width="24"/></svg><b>Little Lemma</b></a>
+  <nav class="icons" aria-label="Games">
+    <a href="../../eksi2048/" title="−2048"><img src="../../eksi2048/icon.png" alt="−2048"></a>
+    <a href="../../foldandcut/" title="Fold &amp; Cut"><img src="../../foldandcut/icon.png" alt="Fold &amp; Cut"></a>
   </nav>
+</header>
 
-  <article class="card" data-lang="en" lang="en">
-    <h2>Contact</h2>
-    <p>Found a bug, have an idea, or stuck on a puzzle? Write to us, we usually reply within a few days. The quickest way is Settings → Report a problem in the app: it adds the app version and puzzle for you.</p>
-    <a class="contact" href="mailto:littlelemmastudio@gmail.com?subject=Fold%20%26%20Cut">littlelemmastudio@gmail.com</a>
-    <h2>Frequently asked questions</h2>
-    <details><summary>How do hints work?</summary><p>You get 3 free hints for the whole game. After that, you can watch a short video for another one. If no video is available, no hint is given.</p></details>
-    <details><summary>Ads</summary><p>All puzzles are free. A full-screen ad appears only now and then between puzzles (never during play, never in your first 8 puzzles), plus optional videos for extra hints or papers.</p></details>
-    <details><summary>How do I change my ad privacy choices?</summary><p>On iPhone and iPad, personalized ads depend on the tracking permission: iOS Settings → Privacy &amp; Security → Tracking. On Android, you can reset or delete your advertising ID in Android Settings → Google → Ads (on some phones Settings → Privacy → Ads). In the EEA, UK and Switzerland you can also change your choices in the app: Settings → Privacy choices.</p></details>
-    <details><summary>I got a new phone or reinstalled the app. Where is my progress?</summary><p>Progress is stored only on your device. If you restore your new device from a backup, your progress comes back with it. Deleting the app without a backup deletes your progress.</p></details>
-    <details><summary>How do I start over?</summary><p>Settings → Reset progress. This clears your solved puzzles and daily streak; language, sound and vibration settings stay.</p></details>
-    <h2>Privacy</h2>
-    <p><a href="../privacy/#en">Read the privacy policy →</a></p>
-  </article>
-
-  <article class="card" data-lang="tr" lang="tr">
-    <h2>İletişim</h2>
-    <p>Bir hata mı buldun, bir fikrin mi var ya da bir bulmacada mı takıldın? Bize yaz, genellikle birkaç gün içinde cevap veriyoruz. En kolayı oyundaki Ayarlar → Sorun bildir: uygulama sürümünü ve bulmacayı senin yerine ekler.</p>
-    <a class="contact" href="mailto:littlelemmastudio@gmail.com?subject=Fold%20%26%20Cut">littlelemmastudio@gmail.com</a>
-    <h2>Sık sorulan sorular</h2>
-    <details><summary>İpuçları nasıl çalışıyor?</summary><p>Bütün oyun için 3 ücretsiz ipucun var. Sonra kısa bir video izleyip bir ipucu daha alabilirsin. Video yoksa ipucu verilmez.</p></details>
-    <details><summary>Reklamlar</summary><p>Bütün bulmacalar ücretsiz. Tam ekran reklam yalnız arada bir, bulmacalar arasında çıkar (oynarken asla, ilk 8 bulmacanda hiç); bir de fazladan ipucu ya da kâğıt için isteğe bağlı videolar var.</p></details>
-    <details><summary>Reklam gizlilik tercihlerimi nasıl değiştiririm?</summary><p>iPhone ve iPad'de kişiselleştirilmiş reklamlar izleme iznine bağlıdır: iOS Ayarlar → Gizlilik ve Güvenlik → İzleme. Android'de reklam kimliğini Android Ayarlar → Google → Reklamlar'dan (bazı telefonlarda Ayarlar → Gizlilik → Reklamlar) sıfırlayabilir ya da silebilirsin. AB, Birleşik Krallık ve İsviçre'de oyundan da değiştirebilirsin: Ayarlar → Gizlilik seçenekleri.</p></details>
-    <details><summary>Yeni telefon aldım ya da uygulamayı yeniden yükledim. İlerlemem nerede?</summary><p>İlerleme yalnızca cihazında saklanır. Yeni cihazını yedekten geri yüklersen ilerlemen de geri gelir. Yedek olmadan uygulamayı silmek ilerlemeyi de siler.</p></details>
-    <details><summary>Baştan nasıl başlarım?</summary><p>Ayarlar → İlerlemeyi sıfırla. Çözdüğün bulmacalar ve günlük serin silinir; dil, ses ve titreşim ayarların kalır.</p></details>
-    <h2>Gizlilik</h2>
-    <p><a href="../privacy/#tr">Gizlilik politikasını oku →</a></p>
-  </article>
-
-  <article class="card" data-lang="fr" lang="fr">
-    <h2>Contact</h2>
-    <p>Un bug, une idée, ou bloqué sur un casse-tête ? Écrivez-nous, nous répondons généralement en quelques jours. Le plus simple : Réglages → Signaler un problème dans l’application, qui ajoute la version et le casse-tête pour vous.</p>
-    <a class="contact" href="mailto:littlelemmastudio@gmail.com?subject=Fold%20%26%20Cut">littlelemmastudio@gmail.com</a>
-    <h2>Questions fréquentes</h2>
-    <details><summary>Comment fonctionnent les indices ?</summary><p>Vous avez 3 indices gratuits pour tout le jeu. Ensuite, regardez une courte vidéo pour en obtenir un autre. Sans vidéo disponible, pas d’indice.</p></details>
-    <details><summary>Publicités</summary><p>Tous les casse-têtes sont gratuits. Une publicité plein écran n’apparaît que de temps en temps entre deux casse-têtes (jamais pendant le jeu, jamais pendant vos 8 premiers casse-têtes), plus des vidéos facultatives pour des indices ou des papiers.</p></details>
-    <details><summary>Comment modifier mes choix de confidentialité publicitaire ?</summary><p>Sur iPhone et iPad, les publicités personnalisées dépendent de l’autorisation de suivi : Réglages iOS → Confidentialité et sécurité → Suivi. Sur Android, vous pouvez réinitialiser ou supprimer votre identifiant publicitaire dans Paramètres Android → Google → Annonces (sur certains téléphones Paramètres → Confidentialité → Annonces). Dans l’EEE, au Royaume-Uni et en Suisse, vous pouvez aussi les modifier dans l’app : Réglages → Choix de confidentialité.</p></details>
-    <details><summary>Nouveau téléphone ou app réinstallée : où est ma progression ?</summary><p>La progression est stockée uniquement sur votre appareil. Si vous restaurez le nouvel appareil depuis une sauvegarde, elle revient avec. Supprimer l’app sans sauvegarde efface la progression.</p></details>
-    <details><summary>Comment recommencer de zéro ?</summary><p>Réglages → Réinitialiser la progression. Vos casse-têtes résolus et votre série du jour sont effacés ; la langue, le son et les vibrations sont conservés.</p></details>
-    <h2>Confidentialité</h2>
-    <p><a href="../privacy/#fr">Lire la politique de confidentialité →</a></p>
-  </article>
-
-  <footer>© 2026 Little Lemma</footer>
+<main class="doc support">
+  <a class="back" href="../">← Fold &amp; Cut</a>
+  <img class="logo" src="../icon.png" alt="Fold &amp; Cut">
+  <h1>Support 💌</h1>
+  <p>Need help with Fold &amp; Cut or want to give us feedback?</p>
+  <p>Write to us at <a href="mailto:littlelemmastudio@gmail.com?subject=Fold%20%26%20Cut">littlelemmastudio@gmail.com</a></p>
 </main>
-<script>
-  const TEXT = { en: 'Support', tr: 'Destek', fr: 'Assistance' };
-  function show(l) {
-    if (!TEXT[l]) l = 'en';
-    document.documentElement.lang = l;
-    document.querySelectorAll('[data-lang]').forEach(a => a.classList.toggle('on', a.dataset.lang === l));
-    document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === l));
-    document.getElementById('title').textContent = TEXT[l];
-    document.title = 'Fold & Cut · ' + TEXT[l];
-  }
-  document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
-    show(b.dataset.set);
-    history.replaceState(null, '', '#' + b.dataset.set);
-  }));
-  // #tr / #fr ile açılırsa o dil; yoksa tarayıcı dili; yoksa İngilizce
-  const fromHash = location.hash.slice(1);
-  const fromBrowser = (navigator.languages || [navigator.language || 'en']).map(x => String(x).slice(0, 2).toLowerCase()).find(x => TEXT[x]);
-  show(TEXT[fromHash] ? fromHash : fromBrowser || 'en');
-</script>
+
+<footer class="foot">
+  <span>© 2026 Little Lemma</span>
+  <a href="../support/">Support</a>
+  <a href="../privacy/">Privacy Policy</a>
+  <span class="sp"></span>
+  <a href="https://www.youtube.com/@littlelemmastudio" rel="me noopener">YouTube</a>
+  <a href="https://www.tiktok.com/@littlelemmastudio" rel="me noopener">TikTok</a>
+  <a href="https://x.com/littlelemmadev" rel="me noopener">X</a>
+</footer>
+<script src="../../site.js" defer></script>
+<script data-goatcounter="https://littlelemma.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -3,116 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fold &amp; Cut · Little Lemma</title>
-<meta name="description" content="Fold &amp; Cut: fold the paper as you like, then make one straight cut. A puzzle game by Little Lemma.">
+<title>Fold &amp; Cut: Paper Puzzle · Little Lemma</title>
+<meta name="description" content="Fold & Cut: fold a square of paper as you like, make one straight cut, unfold. Does the piece match the shape? 150 hand-made puzzles and a daily puzzle.">
+<meta property="og:title" content="Fold &amp; Cut: Paper Puzzle">
+<meta property="og:description" content="Fold the paper. One straight cut. Does it match?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://littlelemmastudio.github.io/foldandcut/">
+<meta property="og:image" content="https://littlelemmastudio.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://littlelemmastudio.github.io/foldandcut/">
 <link rel="icon" href="icon.png">
+<link rel="stylesheet" href="../vendor/fonts.css">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../game.css">
 <style>
-  :root { --bg: #efe6d4; --panel: #fbf7ee; --ink: #1b1a17; --muted: #6f665a; --line: #dccfb6; --accent: #c23a1d; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink);
-    font: 17px/1.6 Georgia, "Iowan Old Style", "Times New Roman", serif; }
-  main { max-width: 680px; margin: 0 auto; padding: 40px 16px 64px; }
-  .back { color: var(--muted); font-weight: 700; font-size: 14px; text-decoration: none; }
-  header { display: flex; gap: 18px; align-items: center; margin: 18px 0 20px; }
-  header img { width: 104px; height: 104px; border-radius: 23px; box-shadow: 0 2px 8px rgba(0,0,0,.14); }
-  h1 { margin: 0; font-size: 40px; line-height: 1; font-weight: 700; font-style: italic; letter-spacing: -.5px; }
-  .by { color: var(--muted); font-weight: 700; font-size: 15px; margin-top: 4px; }
-  nav { display: flex; gap: 6px; margin: 0 0 20px; flex-wrap: wrap; }
-  nav button { border: 0; border-radius: 999px; padding: 7px 13px; background: var(--panel); color: var(--ink);
-    font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: inset 0 0 0 2px var(--line); }
-  nav button[aria-pressed="true"] { background: var(--accent); color: #fff; box-shadow: none; }
-  .card { background: var(--panel); border-radius: 4px; padding: 6px 22px 16px; }
-  ul { padding-left: 22px; } li { margin: 4px 0; }
-  .shapes { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 4px; }
-  .shapes span { border: 1.5px dashed var(--accent); color: var(--accent); padding: 3px 12px; font-size: 14px; font-weight: 700; }
-  .soon { display: inline-block; margin: 14px 0 4px; padding: 9px 15px; border-radius: 12px; background: var(--line); font-weight: 800; }
-  .links { display: flex; gap: 18px; margin-top: 18px; flex-wrap: wrap; }
-  .links a { color: var(--accent); font-weight: 800; }
-  [data-lang] { display: none; }
-  [data-lang].on { display: block; }
+/* paper, kraft and a red crane */
+:root{--accent:#c8553d}
+body{background:#f6f0e2}
+.stage{background:#ece2cc;background-image:radial-gradient(#d4c6a6 1.2px,transparent 1.3px);background-size:22px 22px}
+.stage .desk{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(#c79a63,#b7864f);box-shadow:inset 0 6px 0 rgba(0,0,0,.08)}
+.sheet{background:#fbf8f0;box-shadow:0 10px 22px -10px rgba(70,45,15,.45),0 0 0 1px rgba(0,0,0,.06);display:grid;place-items:center}
+.sheet svg{width:70%;height:70%}
+.cutline{position:absolute;left:-5%;right:-5%;top:52%;border-top:2.5px dashed var(--accent);rotate:-8deg;opacity:.55}
 </style>
 </head>
 <body>
-<main>
-  <a class="back" href="../">← Little Lemma</a>
-  <header>
-    <img src="icon.png" alt="Fold &amp; Cut icon">
-    <div>
-      <h1>Fold &amp; Cut</h1>
-      <div class="by">Little Lemma</div>
-    </div>
-  </header>
-
-  <nav aria-label="Language">
-    <button data-set="en">English</button>
-    <button data-set="tr">Türkçe</button>
-    <button data-set="fr">Français</button>
+<header class="bar">
+  <a class="brand" href="../"><svg viewBox="28 28 144 144" aria-hidden="true"><path d="M40 40 V160 H136" fill="none" stroke="#23413a" stroke-width="24"/><path d="M64 40 H160 V136" fill="none" stroke="#f2cf3d" stroke-width="24"/></svg><b>Little Lemma</b></a>
+  <nav class="icons" aria-label="Games">
+    <a href="../eksi2048/" title="−2048"><img src="../eksi2048/icon.png" alt="−2048"></a>
+    <a href="./" title="Fold &amp; Cut" aria-current="page"><img src="icon.png" alt="Fold &amp; Cut"></a>
   </nav>
+</header>
 
-  <section class="card" data-lang="en" lang="en">
-    <p>Fold a square of paper as many times as you like, then make a single straight cut. Unfold it: does the piece match the target? The shape is printed on the paper and folds with it, so the puzzle is in the folding, not in measuring the cut.</p>
-    <div class="shapes"><span>fold</span><span>cut once</span><span>unfold</span></div>
-    <ul>
-      <li>150 hand-made puzzles in three lists, Easy, Medium and Hard: windows, letters, a cat, a bird, islands of shapes</li>
-      <li>New rules along the way: no drawing, ready-made creases, thick card, pins, paper of other shapes, a chain where each sheet is your last piece</li>
-      <li>A new puzzle every day, with a streak to keep</li>
-      <li>Hints when you are stuck</li>
-      <li>Papers that unlock as you solve: graph paper, newspaper, foil, polka dot, gold leaf…</li>
-      <li>All puzzles free, supported by occasional ads</li>
-      <li>In 21 languages</li>
-    </ul>
-    <span class="soon">Coming soon to the App Store and Google Play</span>
-    <div class="links"><a href="support/#en">Support</a><a href="privacy/#en">Privacy Policy</a></div>
+<main>
+  <section class="hero">
+    <div class="id"><img src="icon.png" alt=""><b>Fold &amp; Cut</b></div>
+    <h1>Fold the paper. <em>One straight cut.</em></h1>
+    <p class="lead">Fold a square of paper as many times as you like, then make a single straight cut. Unfold it: does the piece match the target? The puzzle is in the folding, not in measuring the cut.</p>
+    <div class="ctas"><span class="soonpill">Coming soon · iPhone &amp; Android</span></div>
   </section>
 
-  <section class="card" data-lang="tr" lang="tr">
-    <p>Kare bir kâğıdı istediğin kadar katla, sonra tek bir düz kesik at. Kâğıdı aç: çıkan parça hedefe uyuyor mu? Şekil kâğıda basılı ve kâğıtla birlikte katlanır; bulmaca kesiği tutturmakta değil, katlamada.</p>
-    <div class="shapes"><span>katla</span><span>tek kesik</span><span>aç</span></div>
-    <ul>
-      <li>Kolay, Orta ve Zor üç listede elle tasarlanmış 150 bulmaca: pencereler, harfler, kedi, kuş, adacıklar</li>
-      <li>Yol boyunca yeni kurallar: çizimsiz kâğıt, hazır kat izleri, kalın karton, raptiyeler, başka biçimde kâğıtlar, her kâğıdın bir öncekinin parçası olduğu zincir</li>
-      <li>Her gün yeni bir bulmaca ve sürdürülecek bir seri</li>
-      <li>Takılınca ipucu</li>
-      <li>Çözdükçe açılan kâğıtlar: kareli defter, gazete, folyo, puantiyeli, altın varak…</li>
-      <li>Bütün bulmacalar ücretsiz; oyun seyrek reklamlarla destekleniyor</li>
-      <li>21 dilde</li>
-    </ul>
-    <span class="soon">Yakında App Store'da ve Google Play'de</span>
-    <div class="links"><a href="support/#tr">Destek</a><a href="privacy/#tr">Gizlilik Politikası</a></div>
+  <section class="stage" aria-label="Fold &amp; Cut gameplay">
+    <div class="desk"></div>
+    <div class="float sheet" style="left:7%;top:12%;width:120px;height:120px;rotate:-9deg"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 61 39 94 40 68 60 77 92 50 73 23 92 32 60 6 40 39 39Z" fill="#c8553d"/></svg></div>
+    <div class="float sheet hide-s" style="left:22%;top:40%;width:92px;height:92px;rotate:7deg;animation-delay:-2s"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 88 12 50 31 31 50 50 69 31 88 50Z" fill="#2a2620"/></svg></div>
+    <div class="float sheet hide-s" style="left:5%;top:58%;width:104px;height:104px;rotate:4deg;animation-delay:-4s"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 10 90 90M90 10 10 90M50 0v100M0 50h100" stroke="#b9ab8c" stroke-dasharray="4 4" fill="none"/></svg></div>
+    <div class="float sheet" style="right:8%;top:14%;width:110px;height:110px;rotate:8deg;animation-delay:-3s"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 20h60v60H20z" fill="none" stroke="#2a2620" stroke-width="3"/><path d="M38 38h24v24H38z" fill="#c8553d"/></svg></div>
+    <div class="float sheet hide-s" style="right:20%;top:44%;width:84px;height:84px;rotate:-6deg;animation-delay:-5s"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="30" fill="#2f4258"/></svg></div>
+    <div class="float hide-s" style="right:5%;top:62%;rotate:-18deg;animation-delay:-1.5s"><svg width="130" height="80" viewBox="0 0 130 80" aria-hidden="true"><circle cx="20" cy="22" r="14" fill="none" stroke="#c8553d" stroke-width="6"/><circle cx="20" cy="58" r="14" fill="none" stroke="#c8553d" stroke-width="6"/><path d="M32 30 126 52M32 50 126 28" stroke="#8a8f96" stroke-width="7" stroke-linecap="round"/></svg></div>
+    <div class="cutline"></div>
+    <div class="phone"><div class="scr" style="background:#efe6d3"><span class="isl"></span>
+      <video src="media/teaser.mp4" poster="media/teaser.jpg" autoplay muted loop playsinline aria-label="Folding a sheet, cutting once and unfolding it into a star and a heart"></video>
+    </div></div>
   </section>
 
-  <section class="card" data-lang="fr" lang="fr">
-    <p>Pliez un carré de papier autant de fois que vous voulez, puis faites une seule coupe droite. Dépliez : la pièce correspond-elle à la cible ? La forme est imprimée sur le papier et se plie avec lui : le défi est dans le pliage, pas dans la précision de la coupe.</p>
-    <div class="shapes"><span>pliez</span><span>une coupe</span><span>dépliez</span></div>
-    <ul>
-      <li>150 casse-têtes faits main en trois listes, Facile, Moyen et Difficile : fenêtres, lettres, un chat, un oiseau, des îlots de formes</li>
-      <li>De nouvelles règles en chemin : sans dessin, plis marqués, carton épais, punaises, papiers d’autres formes, une chaîne où chaque feuille est votre dernière pièce</li>
-      <li>Un nouveau casse-tête chaque jour, avec une série à entretenir</li>
-      <li>Des indices quand vous bloquez</li>
-      <li>Des papiers qui se débloquent au fil des casse-têtes : quadrillé, journal, alu, à pois, feuille d’or…</li>
-      <li>Tous les casse-têtes gratuits, financés par des publicités occasionnelles</li>
-      <li>En 21 langues</li>
-    </ul>
-    <span class="soon">Bientôt sur l’App Store et Google Play</span>
-    <div class="links"><a href="support/#fr">Assistance</a><a href="privacy/#fr">Confidentialité</a></div>
-  </section>
 </main>
-<script>
-  const LANGS = ['en', 'tr', 'fr'];
-  function show(l) {
-    if (!LANGS.includes(l)) l = 'en';
-    document.documentElement.lang = l;
-    document.querySelectorAll('[data-lang]').forEach(a => a.classList.toggle('on', a.dataset.lang === l));
-    document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === l));
-  }
-  document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
-    show(b.dataset.set);
-    history.replaceState(null, '', '#' + b.dataset.set);
-  }));
-  const fromHash = location.hash.slice(1);
-  const fromBrowser = (navigator.languages || [navigator.language || 'en']).map(x => String(x).slice(0, 2).toLowerCase()).find(x => LANGS.includes(x));
-  show(LANGS.includes(fromHash) ? fromHash : fromBrowser || 'en');
-</script>
+
+<footer class="foot">
+  <span>© 2026 Little Lemma</span>
+  <a href="support/">Support</a>
+  <a href="privacy/">Privacy Policy</a>
+  <span class="sp"></span>
+  <a href="https://www.youtube.com/@littlelemmastudio" rel="me noopener">YouTube</a>
+  <a href="https://www.tiktok.com/@littlelemmastudio" rel="me noopener">TikTok</a>
+  <a href="https://x.com/littlelemmadev" rel="me noopener">X</a>
+</footer>
+<script src="../site.js" defer></script>
 <script data-goatcounter="https://littlelemma.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

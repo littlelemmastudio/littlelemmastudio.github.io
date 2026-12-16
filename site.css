@@ -1,0 +1,57 @@
+/* Little Lemma: shared styles (paper, ink, sunset) */
+:root{color-scheme:light;--paper:#f6f0de;--ink:#1f1d1a;--mute:#6b665c;--red:#8f3b33;--navy:#2f4258;--line:#d3c9ad;--bar:#efe6cf;--barline:#c9bb95}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif}
+/* pages arrive softly instead of popping in */
+@view-transition{navigation:auto}
+main,body>.hero{animation:arrive .55s ease both}
+@keyframes arrive{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){main,body>.hero{animation:none}}
+a{color:inherit}
+img{display:block}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+/* top bar */
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 max(3vw,14px);background:rgba(239,230,207,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:2px solid var(--barline)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:15px;letter-spacing:.04em}
+.brand svg{width:28px;height:28px;flex:none}
+.brand b{font-family:Fraunces,serif;font-weight:600;font-size:19px;letter-spacing:-.01em;color:#23413a}
+.icons{display:flex;gap:8px;align-items:center}
+.icons a{display:block;border-radius:9px;transition:transform .15s}
+.icons a:hover{transform:translateY(-2px)}
+.icons a[aria-current=page]{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+.icons img{width:32px;height:32px;border-radius:9px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+
+/* ticker band */
+.ticker{height:42px;background:var(--bar);border-top:2px solid var(--barline);border-bottom:2px solid var(--barline);overflow:hidden;display:flex;align-items:center}
+.ticker div{display:flex;gap:56px;white-space:nowrap;animation:tick 46s linear infinite;padding-left:24px;flex:none}
+.ticker span{flex:none;font-family:"IBM Plex Mono",monospace;font-weight:600;letter-spacing:.2em;font-size:13px;color:#3a3326}
+.ticker i{font-style:normal;color:var(--red)}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}}
+
+/* footer */
+.foot{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:22px max(5vw,18px);border-top:2px solid var(--barline);background:var(--bar);font-family:"IBM Plex Mono",monospace;font-size:13px;color:#3a3326}
+.foot a{text-underline-offset:4px}
+.foot .sp{flex:1}
+
+/* "email copied" note */
+#copied{position:fixed;left:50%;bottom:28px;z-index:50;transform:translate(-50%,12px);background:var(--ink);color:var(--paper);font-family:"IBM Plex Mono",monospace;font-size:13px;padding:10px 16px;box-shadow:4px 4px 0 var(--red);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+#copied.on{opacity:1;transform:translate(-50%,0)}
+
+/* official-style Google Play badge */
+.gplay{display:inline-flex;align-items:center;gap:12px;height:60px;padding:0 20px 0 16px;background:#000;color:#fff;text-decoration:none;border-radius:10px;box-shadow:inset 0 0 0 1.5px #a6a6a6;transition:transform .15s}
+.gplay:hover{transform:translateY(-1px)}
+.gplay svg{width:30px;height:33px;flex:none}
+.gplay span{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
+.gplay small{font-family:"DM Sans",sans-serif;font-size:11px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+.gplay strong{font-family:"DM Sans",sans-serif;font-size:24px;font-weight:500;letter-spacing:-.01em;margin-top:3px}
+.gplay.mini{height:36px;gap:8px;padding:0 12px 0 10px;border-radius:7px;margin-left:16px;margin-right:auto;box-shadow:inset 0 0 0 1px #a6a6a6}
+.gplay.mini svg{width:18px;height:20px}
+.gplay.mini small{font-size:7.5px}
+.gplay.mini strong{font-size:14.5px;margin-top:1px}
+@media(max-width:430px){.gplay.mini{margin-left:10px;padding:0 9px 0 8px}.gplay.mini strong{font-size:13px}}
+@media(max-width:560px){.bar:has(.gplay.mini) .icons{display:none}}

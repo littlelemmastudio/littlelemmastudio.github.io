@@ -3,125 +3,275 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Little Lemma</title>
-<meta name="description" content="Little Lemma — small, clever puzzle games.">
+<title>Little Lemma · Small, clever puzzle games</title>
+<meta name="description" content="Little Lemma makes small, clever puzzle games born from mathematics: −2048 and Fold & Cut.">
+<meta property="og:title" content="Little Lemma">
+<meta property="og:description" content="Small, clever puzzle games born from mathematics.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://littlelemmastudio.github.io/">
+<meta property="og:image" content="https://littlelemmastudio.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://littlelemmastudio.github.io/">
 <link rel="icon" href="eksi2048/icon.png">
+<link rel="stylesheet" href="vendor/fonts.css">
+<link rel="stylesheet" href="site.css">
 <style>
-  :root { --bg: #fbf3e6; --panel: #ffffff; --ink: #1f2a44; --muted: #6f6a62; --line: #ecdcc4; --accent: #3878da; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #17191f; --panel: #20232b; --ink: #eef1f5; --muted: #a3a9b6; --line: #2e323c; --accent: #7fb5f8; }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink);
-    font: 17px/1.6 ui-rounded, "SF Pro Rounded", -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 680px; margin: 0 auto; padding: 56px 16px 64px; }
-  .mark { font-size: 15px; font-weight: 800; color: var(--muted); letter-spacing: .3px; }
-  h1 { margin: 4px 0 6px; font-size: 44px; line-height: 1.05; font-weight: 900; letter-spacing: -1.5px; }
-  .tag { font-size: 19px; color: var(--muted); font-weight: 600; margin: 0 0 8px; }
-  .lemma { font-style: italic; color: var(--muted); font-size: 15px; margin: 0 0 28px; }
-  nav { display: flex; gap: 6px; margin: 0 0 28px; flex-wrap: wrap; }
-  nav button { border: 0; border-radius: 999px; padding: 7px 13px; background: var(--panel); color: var(--ink);
-    font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: inset 0 0 0 2px var(--line); }
-  nav button[aria-pressed="true"] { background: var(--accent); color: #fff; box-shadow: none; }
-  @media (prefers-color-scheme: dark) { nav button[aria-pressed="true"] { color: #17191f; } }
-  h2 { font-size: 15px; font-weight: 900; color: var(--muted); letter-spacing: .4px; text-transform: uppercase; margin: 0 0 12px; }
-  .game { display: flex; gap: 16px; align-items: center; background: var(--panel); border-radius: 22px; padding: 16px;
-    text-decoration: none; color: inherit; box-shadow: 0 1px 0 rgba(31,42,68,.06); }
-  .game img { width: 84px; height: 84px; border-radius: 19px; flex: none; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
-  .game b { font-size: 21px; font-weight: 900; display: block; }
-  .game span { color: var(--muted); font-weight: 600; font-size: 15px; }
-  .game .soon { display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 800; color: var(--accent); }
-  footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
-  footer a { color: var(--accent); font-weight: 700; }
-  [data-lang] { display: none; }
-  [data-lang].on { display: revert; }
-  a.game + a.game { margin-top: 12px; }
+/* VOICE  warm, playful, a little nostalgic: a mathematician's library at sunset
+   IDEA   every game is a book on the shelf; pull one out to open its page */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:linear-gradient(#e2834b 0%,#f0a35f 30%,#f8c88a 52%,#fbd9a2 62%,#5d8c34 62.2%,#3c6a20 100%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.intro{position:absolute;left:max(5vw,18px);top:clamp(86px,13vh,140px);z-index:2;pointer-events:none;max-width:46vw}
+.intro h1{font-family:VT323,monospace;font-weight:400;font-size:clamp(56px,8vw,124px);line-height:.82;margin:0;color:#262019}
+.intro .sub{font-family:"IBM Plex Mono",monospace;letter-spacing:.22em;font-size:clamp(11px,1vw,14px);margin:14px 0 22px;color:#2c2519}
+.intro .tag{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:clamp(19px,2.1vw,30px);line-height:1.25;margin:0;color:#262019}
+.intro .tag span{color:#7a3a24;opacity:.85}
+.hint{position:absolute;right:max(5vw,18px);bottom:max(3.5vh,16px);z-index:3;font-family:"IBM Plex Mono",monospace;font-size:13px;color:#2a2318;background:rgba(239,230,207,.88);padding:6px 10px;border:1px solid #c9bb95;text-decoration:none}
+#veil{position:fixed;inset:0;z-index:40;background:var(--paper);opacity:0;pointer-events:none;transition:opacity .45s ease}
+#veil.on{opacity:1}
+#tip{position:fixed;z-index:30;pointer-events:none;background:#1f1d1a;color:#f6f0de;font-family:"IBM Plex Mono",monospace;font-size:13px;padding:6px 10px;border-radius:3px;opacity:0;transform:translate(14px,14px);transition:opacity .15s;white-space:nowrap}
+#tip.on{opacity:1}
+/* fallback shelf when WebGL is missing */
+.flat{display:none}
+.nogl .flat{display:flex;position:absolute;right:max(5vw,18px);bottom:22%;gap:6px;align-items:end;z-index:2}
+.flat a{display:grid;place-items:center;writing-mode:vertical-rl;color:#f6f0de;font-family:Fraunces,serif;font-size:18px;text-decoration:none;width:46px;border-radius:3px;box-shadow:inset -6px 0 0 rgba(0,0,0,.18),3px 3px 0 rgba(0,0,0,.2)}
+
+.games{padding:clamp(56px,8vw,100px) max(5vw,18px)}
+.wrap{max-width:1120px;margin:0 auto}
+h2{font-family:Fraunces,serif;font-weight:600;font-size:clamp(38px,5vw,64px);line-height:1;letter-spacing:-.025em;margin:0 0 12px}
+h2 em{font-style:italic;font-weight:500;color:var(--red)}
+.def{font-family:Fraunces,serif;font-size:clamp(20px,2vw,26px);line-height:1.35;margin:0 0 36px;color:#2f2b25}
+.def i{color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.gc{display:flex;flex-direction:column;background:#fbf7ea;border:1.5px solid #5d5647;box-shadow:5px 5px 0 rgba(60,50,30,.14);text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+.gc:hover{transform:translate(-2px,-2px) rotate(-.4deg);box-shadow:8px 8px 0 rgba(60,50,30,.16)}
+.gc .top{height:8px;background:var(--c)}
+.gc .bd{padding:20px 20px 18px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:start}
+.gc img{width:76px;height:76px;border-radius:18px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.gc .g{font-size:11px;color:var(--mute)}
+.gc h3{font-family:Fraunces,serif;font-weight:600;font-size:28px;line-height:1.05;margin:2px 0 6px;letter-spacing:-.02em}
+.gc p{margin:0;color:#4a453b;font-size:15px}
+.gc .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-top:1.5px dashed var(--line);font-family:"IBM Plex Mono",monospace;font-size:13px}
+.gc .st::before{content:"● ";color:var(--c)}
+.gc .go{font-weight:600}
+.gc.soon .st::before{content:"○ "}
+
+@media(max-width:760px){
+ .intro{max-width:none;right:18px}
+}
 </style>
 </head>
 <body>
-<main>
-  <h1>Little Lemma</h1>
-  <p class="tag">
-    <span data-lang="en">Small, clever puzzle games.</span>
-    <span data-lang="tr">Küçük, zekice bulmaca oyunları.</span>
-    <span data-lang="fr">De petits jeux de réflexion malins.</span>
-  </p>
-  <p class="lemma">
-    <span data-lang="en">lemma (n.) — a small result that makes a bigger proof possible.</span>
-    <span data-lang="tr">lemma (i.) — daha büyük bir ispatı mümkün kılan küçük sonuç.</span>
-    <span data-lang="fr">lemme (n.) — un petit résultat qui rend possible une plus grande démonstration.</span>
-  </p>
-
-  <nav aria-label="Language">
-    <button data-set="en">English</button>
-    <button data-set="tr">Türkçe</button>
-    <button data-set="fr">Français</button>
+<header class="bar">
+  <a class="brand" href="./"><svg viewBox="28 28 144 144" aria-hidden="true"><path d="M40 40 V160 H136" fill="none" stroke="#23413a" stroke-width="24"/><path d="M64 40 H160 V136" fill="none" stroke="#f2cf3d" stroke-width="24"/></svg><b>Little Lemma</b></a>
+  <a class="gplay mini" href="https://play.google.com/store/apps/details?id=com.littlelemmastudio.eksi2048&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dhome" rel="noopener" aria-label="Get −2048 on Google Play">
+    <svg viewBox="0 0 24 26" aria-hidden="true"><path d="M1.2.6C1 .9.9 1.2.9 1.7v22.6c0 .5.1.8.3 1.1L13.6 13z" fill="#00a0ff"/><path d="M1.2.6 13.6 13l4-4L3 .7C2.3.3 1.6.3 1.2.6z" fill="#00d771"/><path d="M1.2 25.4 13.6 13l4 4L3 25.3c-.7.4-1.4.4-1.8.1z" fill="#f9364c"/><path d="m17.6 9-4 4 4 4 4.3-2.5c1.2-.7 1.2-2 0-2.7z" fill="#ffc400"/></svg>
+    <span><small>Get it on</small><strong>Google Play</strong></span>
+  </a>
+  <nav class="icons" aria-label="Games">
+    <a href="eksi2048/" title="−2048"><img src="eksi2048/icon.png" alt="−2048"></a>
+    <a href="foldandcut/" title="Fold &amp; Cut"><img src="foldandcut/icon.png" alt="Fold &amp; Cut"></a>
   </nav>
+</header>
 
-  <h2>
-    <span data-lang="en">Games</span><span data-lang="tr">Oyunlar</span><span data-lang="fr">Jeux</span>
-  </h2>
-  <a class="game" href="eksi2048/" data-base="eksi2048/">
-    <img src="eksi2048/icon.png" alt="">
-    <div>
-      <b>−2048</b>
-      <span data-lang="en">2048 with negative tiles. Crash each blue tile into its match.</span>
-      <span data-lang="tr">Negatif taşlı 2048. Her mavi taşı eşiyle çarpıştır.</span>
-      <span data-lang="fr">2048 avec des tuiles négatives. Percutez chaque tuile bleue avec son égale.</span>
-      <br><span class="soon">
-        <span data-lang="en">Out now on Google Play</span><span data-lang="tr">Google Play'de yayında</span><span data-lang="fr">Disponible sur Google Play</span>
-      </span>
+<section class="hero" id="hero">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="intro">
+    <h1>LITTLE<br>LEMMA</h1>
+    <p class="sub">PUZZLE GAMES · BORN FROM MATHS</p>
+    <p class="tag">One small lemma<br><span>and you're in.</span></p>
+  </div>
+  <div class="flat" aria-label="Games">
+    <a href="eksi2048/" style="background:#3878da;height:230px">−2048</a>
+    <a href="foldandcut/" style="background:#8f3b33;height:200px">Fold &amp; Cut</a>
+  </div>
+  <a class="hint" href="#games">↓ All games</a>
+</section>
+<div id="tip"></div>
+<div id="veil"></div>
+
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<section class="games" id="games">
+  <div class="wrap">
+    <h2>Ideas, <em>made playable.</em></h2>
+    <p class="def"><i>lemma</i> (n.) — a small result that makes a bigger proof possible.</p>
+    <div class="grid">
+      <a class="gc" href="eksi2048/" style="--c:#3878da">
+        <div class="top"></div>
+        <div class="bd"><img src="eksi2048/icon.png" alt=""><div><span class="g mono">Number puzzle</span><h3>−2048</h3><p>2048 with negative tiles. Build the matching number and crash it into the blue one.</p></div></div>
+        <div class="ft"><span class="st">Out now on Google Play</span><span class="go">Play →</span></div>
+      </a>
+      <a class="gc soon" href="foldandcut/" style="--c:#8f3b33">
+        <div class="top"></div>
+        <div class="bd"><img src="foldandcut/icon.png" alt=""><div><span class="g mono">Paper puzzle</span><h3>Fold &amp; Cut</h3><p>Fold the paper as you like, then make one straight cut. Does the shape match?</p></div></div>
+        <div class="ft"><span class="st">Coming soon</span><span class="go">See more →</span></div>
+      </a>
     </div>
-  </a>
-  <a class="game" href="foldandcut/" data-base="foldandcut/">
-    <img src="foldandcut/icon.png" alt="">
-    <div>
-      <b>Fold &amp; Cut</b>
-      <span data-lang="en">Fold the paper as you like, then make one straight cut.</span>
-      <span data-lang="tr">Kâğıdı istediğin gibi katla, sonra tek bir düz kesik at.</span>
-      <span data-lang="fr">Pliez le papier comme vous voulez, puis une seule coupe droite.</span>
-      <br><span class="soon">
-        <span data-lang="en">Coming soon to the App Store and Google Play</span><span data-lang="tr">Yakında App Store'da ve Google Play'de</span><span data-lang="fr">Bientôt sur l’App Store et Google Play</span>
-      </span>
-    </div>
-  </a>
-  <a class="game" href="orbitwise/" data-base="orbitwise/">
-    <img src="orbitwise/icon.png" alt="">
-    <div>
-      <b>Orbitwise</b>
-      <span data-lang="en">A space puzzle: every planet changes the shape of your rocket’s jump.</span>
-      <span data-lang="tr">Uzay bulmacası: her gezegen roketinin zıplama alanının şeklini değiştirir.</span>
-      <span data-lang="fr">Un puzzle spatial : chaque planète change la forme du saut de votre fusée.</span>
-      <br><span class="soon">
-        <span data-lang="en">Coming soon to the App Store and Google Play</span><span data-lang="tr">Yakında App Store'da ve Google Play'de</span><span data-lang="fr">Bientôt sur l’App Store et Google Play</span>
-      </span>
-    </div>
-  </a>
-  <footer>
-    <a href="https://www.youtube.com/@littlelemmastudio" rel="me noopener">YouTube</a> ·
-    <a href="https://www.tiktok.com/@littlelemmastudio" rel="me noopener">TikTok</a> ·
-    <a href="https://x.com/littlelemmadev" rel="me noopener">X</a><br>
-    <a href="mailto:littlelemmastudio@gmail.com">littlelemmastudio@gmail.com</a><br>
-    © 2026 Little Lemma
-  </footer>
-</main>
+  </div>
+</section>
+
+
+<footer class="foot">
+  <span>© 2026 Little Lemma</span>
+  <a href="mailto:littlelemmastudio@gmail.com">littlelemmastudio@gmail.com</a>
+  <a href="privacy/">Privacy</a>
+  <span class="sp"></span>
+  <a href="https://www.youtube.com/@littlelemmastudio" rel="me noopener">YouTube</a>
+  <a href="https://www.tiktok.com/@littlelemmastudio" rel="me noopener">TikTok</a>
+  <a href="https://x.com/littlelemmadev" rel="me noopener">X</a>
+</footer>
+
+<script src="vendor/three.min.js"></script>
 <script>
-  const LANGS = ['en', 'tr', 'fr'];
-  function show(l) {
-    if (!LANGS.includes(l)) l = 'en';
-    document.documentElement.lang = l;
-    document.querySelectorAll('[data-lang]').forEach(a => a.classList.toggle('on', a.dataset.lang === l));
-    document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === l));
-    document.querySelectorAll('a.game').forEach(a => a.setAttribute('href', a.dataset.base + '#' + l));
-  }
-  document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
-    show(b.dataset.set);
-    history.replaceState(null, '', '#' + b.dataset.set);
-  }));
-  const fromHash = location.hash.slice(1);
-  const fromBrowser = (navigator.languages || [navigator.language || 'en']).map(x => String(x).slice(0, 2).toLowerCase()).find(x => LANGS.includes(x));
-  show(LANGS.includes(fromHash) ? fromHash : fromBrowser || 'en');
+{
+const words=['PUZZLES BORN FROM MATHS','NO RULEBOOKS','PLAYS OFFLINE','21 LANGUAGES','EVERYTHING STARTS WITH A LEMMA'];
+const tk=words.map(w=>`<span>${w}</span><span><i>✳</i></span>`).join('');
+document.getElementById('tick').innerHTML=tk+tk;
+
+/* each hero book is a game; objects on the shelf link too */
+const BOOKS=[
+ {k:'eksi2048',t:'−2048',c:'#3878da',g:'#f6f0de',href:'eksi2048/'},
+ {k:'fold',t:'Fold & Cut',c:'#8f3b33',g:'#e8c77c',href:'foldandcut/'}
+];
+const byK=k=>BOOKS.find(b=>b.k===k);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const go=href=>{if(href[0]==='#'){document.querySelector(href).scrollIntoView({behavior:still?'auto':'smooth'})}else location.href=href};
+
+const hero=document.getElementById('hero'),veil=document.getElementById('veil');
+const noGL=()=>document.documentElement.classList.add('nogl');
+if(!window.THREE){noGL()}else{
+const build=()=>{try{
+const T=THREE,cv=document.getElementById('gl');
+const rd=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+rd.setPixelRatio(Math.min(devicePixelRatio||1,2));rd.outputEncoding=T.sRGBEncoding;rd.shadowMap.enabled=true;rd.shadowMap.type=T.PCFSoftShadowMap;rd.toneMapping=T.ACESFilmicToneMapping;rd.toneMappingExposure=1.05;
+const scene=new T.Scene();scene.fog=new T.Fog(0xf6c98a,14,46);
+const cam=new T.PerspectiveCamera(34,1,.1,200);
+const look=new T.Vector3(0,1.75,0);
+scene.add(new T.HemisphereLight(0xffe2b8,0x3d5a22,.75));
+const sun=new T.DirectionalLight(0xffc98a,1.55);sun.position.set(-5,7,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-5,right:5,top:6,bottom:-2,near:1,far:25});sun.shadow.bias=-.0006;scene.add(sun);
+const rim=new T.DirectionalLight(0xff9a5a,.6);rim.position.set(6,3,-6);scene.add(rim);
+const ctex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=8;return t};
+let sd=11;const rr=()=>(sd=sd*16807%2147483647)/2147483647;
+const woodTex=ctex(512,512,(x,w,h)=>{x.fillStyle='#6a3f24';x.fillRect(0,0,w,h);for(let i=0;i<140;i++){x.strokeStyle=`rgba(${rr()<.5?'40,20,8':'150,95,55'},${.08+rr()*.18})`;x.lineWidth=1+rr()*3;x.beginPath();const y=rr()*h;x.moveTo(0,y);for(let k=0;k<=8;k++)x.lineTo(k*w/8,y+Math.sin(k+i)*3*rr());x.stroke()}});
+woodTex.wrapS=woodTex.wrapT=T.RepeatWrapping;
+const grassTex=ctex(256,256,(x,w,h)=>{x.fillStyle='#4f7f2c';x.fillRect(0,0,w,h);for(let i=0;i<5000;i++){x.fillStyle=`rgba(${rr()<.5?'30,60,15':'120,160,60'},${.15+rr()*.3})`;x.fillRect(rr()*w,rr()*h,1,2+rr()*4)}});
+grassTex.wrapS=grassTex.wrapT=T.RepeatWrapping;grassTex.repeat.set(60,60);
+const M=o=>new T.MeshStandardMaterial(Object.assign({roughness:.85,metalness:0},o));
+const wood=M({map:woodTex,roughness:.7}),pages=M({color:0xefe4c6,roughness:.95});
+const ground=new T.Mesh(new T.PlaneGeometry(220,220),M({map:grassTex,color:0xbfe08a}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+[[-22,-38,26,5],[18,-44,30,6],[0,-60,40,7],[-40,-30,18,4]].forEach(([x,z,r,h])=>{const m=new T.Mesh(new T.SphereGeometry(r,32,16),M({color:0x5c8d34}));m.scale.y=h/r;m.position.set(x,0,z);scene.add(m)});
+/* shelf */
+const shelf=new T.Group();scene.add(shelf);
+const W=3.2,H=3.7,D=.72,th=.07;
+const box=(w,h,d,mat,x,y,z)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;shelf.add(m);return m};
+box(th,H,D,wood,-W/2+th/2,H/2,0);box(th,H,D,wood,W/2-th/2,H/2,0);
+box(W,th,D,wood,0,H-th/2,0);box(W+.12,.1,D+.06,wood,0,H+.05,0);
+box(W-th*2,H,.03,M({color:0x4a2b18,roughness:.9}),0,H/2,-D/2+.015);
+const levels=[.16,1.34,2.52];levels.forEach(y=>box(W-th*2,th,D-.04,wood,0,y-th/2,.02));
+box(W-th*2,.14,.04,M({map:woodTex,color:0x8a6048}),0,.07,D/2-.02);
+/* books */
+const hits=[],heroes={},spinners=[];
+const fillCols=[0x7d4a2e,0x9b7b52,0x4b5b4a,0x6e5a74,0xb48a4a,0x3d4a5c,0x8a6a5a,0xa6553f,0x55704f,0xc4b08a,0x2e3a2e,0x7a6c4f];
+const spineTex=b=>ctex(96,432,(x,w,h)=>{x.fillStyle=b.c;x.fillRect(0,0,w,h);const gd=x.createLinearGradient(0,0,w,0);gd.addColorStop(0,'rgba(0,0,0,.25)');gd.addColorStop(.3,'rgba(255,255,255,.08)');gd.addColorStop(1,'rgba(0,0,0,.3)');x.fillStyle=gd;x.fillRect(0,0,w,h);x.fillStyle=b.g;[24,36,h-40,h-28].forEach(y=>x.fillRect(8,y,w-16,4));x.save();x.translate(w/2,h/2);x.rotate(Math.PI/2);x.font=`600 ${b.t.length>8?34:40}px Fraunces, Georgia, serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(b.t,0,0);x.restore();x.font='italic 22px Fraunces, Georgia, serif';x.textAlign='center';x.fillText('✳',w/2,72)});
+const coverTex=b=>ctex(256,384,(x,w,h)=>{x.fillStyle=b.c;x.fillRect(0,0,w,h);x.strokeStyle=b.g;x.lineWidth=3;x.strokeRect(16,16,w-32,h-32);x.lineWidth=1;x.strokeRect(24,24,w-48,h-48);x.fillStyle=b.g;x.textAlign='center';x.font='600 34px Fraunces, Georgia, serif';x.fillText(b.t,w/2,h*.42);x.font='italic 18px Fraunces, Georgia, serif';x.fillText('Little Lemma',w/2,h*.42+34);x.font='28px Fraunces, Georgia, serif';x.fillText('✳',w/2,h*.72)});
+const makeBook=o=>{const g=new T.Group();const cov=M({color:new T.Color(o.color),roughness:.6});
+  let mats=[cov,cov,pages,pages,cov,cov];
+  if(o.hero){const b=o.hero;mats=[M({map:coverTex(b),roughness:.55}),cov,pages,pages,M({map:spineTex(b),roughness:.5}),cov]}
+  const m=new T.Mesh(new T.BoxGeometry(o.w,o.h,o.d),mats);m.castShadow=m.receiveShadow=true;m.position.y=o.h/2;g.add(m);
+  if(o.band){const bm=M({color:0xd8b86a,metalness:.4,roughness:.4});[.12,o.h-.12].forEach(y=>{const b=new T.Mesh(new T.BoxGeometry(o.w*1.01,.02,.005),bm);b.position.set(0,y,o.d/2+.002);g.add(b)})}
+  return g};
+const place=(row,y)=>{let x=-W/2+th+.03;row.forEach(it=>{let obj,w;
+    if(it.hero){const b=byK(it.hero);w=.21;obj=makeBook({w,h:.94,d:.6,color:b.c,hero:b});obj.userData.key=b.k;obj.userData.label=b.t;hits.push(obj);heroes[b.k]=obj}
+    else if(it.f){w=.06+rr()*.07;obj=makeBook({w,h:.6+rr()*.3,d:.46+rr()*.12,color:fillCols[Math.floor(rr()*fillCols.length)],band:rr()<.5})}
+    else if(it.obj){({obj,w}=it.obj())}
+    obj.position.set(x+w/2,y,-.02);if(it.lean){obj.rotation.z=-.16;obj.position.x+=.06}
+    shelf.add(obj);obj.userData.home=obj.position.clone();obj.userData.hrot=obj.rotation.clone();x+=w+.008})};
+const F={f:1},fills=n=>Array(n).fill(F);
+/* objects */
+const tile=()=>{const g=new T.Group();const t=ctex(256,256,(x,w,h)=>{x.fillStyle='#3878da';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.font='700 62px DM Sans, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('−2048',w/2,h/2)});const s=.4,c=M({color:0x3878da});const m=new T.Mesh(new T.BoxGeometry(s,s,s),[c,c,M({color:0x5a93e6}),M({color:0x2a62b8}),M({map:t,roughness:.5}),c]);m.position.y=s/2;m.rotation.y=-.25;m.castShadow=m.receiveShadow=true;g.add(m);g.userData.key='eksi2048';g.userData.label='−2048';hits.push(g);return{obj:g,w:.48}};
+const planet=()=>{const g=new T.Group();const t=ctex(512,256,(x,w,h)=>{x.fillStyle='#46607e';x.fillRect(0,0,w,h);for(let i=0;i<9;i++){x.fillStyle=i%2?'rgba(240,200,140,.35)':'rgba(20,30,50,.25)';x.fillRect(0,i*h/9+rr()*8,w,10+rr()*16)}});
+  const s=new T.Mesh(new T.SphereGeometry(.22,40,24),M({map:t,roughness:.5}));s.position.y=.38;s.castShadow=true;g.add(s);
+  const ring=new T.Mesh(new T.TorusGeometry(.33,.018,8,64),M({color:0xe8c77c,metalness:.5,roughness:.35}));ring.position.y=.38;ring.rotation.x=Math.PI/2.4;g.add(ring);
+  const st=new T.Mesh(new T.CylinderGeometry(.025,.025,.16,12),M({color:0x2f2a24,metalness:.4}));st.position.y=.08;g.add(st);
+  const ba=new T.Mesh(new T.CylinderGeometry(.13,.15,.04,24),M({color:0x2f2a24}));ba.position.y=.02;ba.castShadow=true;g.add(ba);
+  g.userData.spin=s;spinners.push(g);return{obj:g,w:.62}};
+const star=()=>{const g=new T.Group();const sh=new T.Shape();for(let i=0;i<10;i++){const a=i/10*Math.PI*2-Math.PI/2,r=i%2?.09:.22;i?sh.lineTo(Math.cos(a)*r,-Math.sin(a)*r):sh.moveTo(Math.cos(a)*r,-Math.sin(a)*r)}
+  const m=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:.01,bevelEnabled:false}),M({color:0xf7f4ec,roughness:.9,side:T.DoubleSide}));m.position.set(0,.24,0);m.rotation.set(-.15,.35,.12);m.castShadow=true;g.add(m);
+  g.userData.key='fold';g.userData.label='Fold & Cut';g.userData.wob=m;hits.push(g);return{obj:g,w:.48}};
+const stack=()=>{const g=new T.Group();let y=0;[[.5,.08,.36,0x3d4a5c],[.46,.07,.34,0xa6553f],[.42,.09,.32,0xb48a4a]].forEach(([w,h,d,c],i)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),[M({color:c}),M({color:c}),M({color:c}),M({color:c}),pages,M({color:c})]);m.position.set(0,y+h/2,0);m.rotation.y=(i-1)*.08;m.castShadow=m.receiveShadow=true;g.add(m);y+=h});return{obj:g,w:.52}};
+const plant=()=>{const g=new T.Group();const pot=new T.Mesh(new T.CylinderGeometry(.16,.12,.26,24),M({color:0xb5643f}));pot.position.y=.13;pot.castShadow=true;g.add(pot);const lm=M({color:0x4f7d32,roughness:.7});for(let i=0;i<9;i++){const l=new T.Mesh(new T.SphereGeometry(.09,12,8),lm);const a=i/9*Math.PI*2;l.scale.set(.6,1.8,.35);l.position.set(Math.cos(a)*.1,.38+rr()*.1,Math.sin(a)*.1);l.rotation.set(Math.sin(a)*.6,0,-Math.cos(a)*.6);l.castShadow=true;g.add(l)}return g};
+place([...fills(4),{hero:'eksi2048'},...fills(3),{obj:tile},...fills(4),...fills(4),{f:1,lean:1}],levels[2]);
+place([{obj:planet},...fills(10),{obj:stack}],levels[1]);
+place([...fills(5),{hero:'fold'},...fills(4),{obj:star},...fills(7)],levels[0]);
+const topG=new T.Group();topG.position.set(-1.0,H+.1,0);topG.add(plant());shelf.add(topG);
+/* fishbowl: a game still on its way */
+const bowlG=new T.Group();bowlG.position.set(.05,H+.1,.02);let fish=null;{
+  const r=.33,cy=r*.85,top=.5,bot=Math.acos(-.85);
+  const glass=new T.MeshPhysicalMaterial({color:0xeaf6ff,roughness:.04,metalness:0,transparent:true,opacity:.18,clearcoat:1,clearcoatRoughness:.04,side:T.DoubleSide,depthWrite:false});
+  const bowl=new T.Mesh(new T.SphereGeometry(r,48,28,0,Math.PI*2,top,bot-top),glass);bowl.position.y=cy;bowl.renderOrder=3;bowlG.add(bowl);
+  const lip=new T.Mesh(new T.TorusGeometry(r*Math.sin(top),.008,8,48),new T.MeshPhysicalMaterial({color:0xdff0ff,transparent:true,opacity:.6,clearcoat:1}));lip.rotation.x=Math.PI/2;lip.position.y=cy+r*Math.cos(top);bowlG.add(lip);
+  const wt=.95,wr=r*.965;
+  const water=new T.Mesh(new T.SphereGeometry(wr,48,24,0,Math.PI*2,wt,bot-wt),new T.MeshPhysicalMaterial({color:0x2f8fd0,roughness:.1,transparent:true,opacity:.38,side:T.DoubleSide,depthWrite:false}));water.position.y=cy;water.renderOrder=2;bowlG.add(water);
+  const surf=new T.Mesh(new T.CircleGeometry(wr*Math.sin(wt),48),new T.MeshPhysicalMaterial({color:0x7cc4ec,roughness:.05,transparent:true,opacity:.6,side:T.DoubleSide,depthWrite:false}));surf.rotation.x=-Math.PI/2;surf.position.y=cy+wr*Math.cos(wt);surf.renderOrder=2;bowlG.add(surf);
+  const gravel=M({color:0xd9c7a0,roughness:.9});for(let i=0;i<26;i++){const a=rr()*Math.PI*2,d=rr()*r*.42;const p=new T.Mesh(new T.SphereGeometry(.018+rr()*.012,8,6),i%5?gravel:M({color:0x8fa7b5,roughness:.8}));p.scale.y=.6;p.position.set(Math.cos(a)*d,.02,Math.sin(a)*d);bowlG.add(p)}
+  const weed=M({color:0x4f9a52,roughness:.6});for(let i=0;i<3;i++){const w=new T.Mesh(new T.CylinderGeometry(.006,.012,.16+i*.04,6),weed);w.position.set(-.09+i*.025,.09+i*.02,-.06);w.rotation.z=(i-1)*.25;bowlG.add(w)}
+  fish=new T.Group();const fm=M({color:0xff6418,roughness:.35,emissive:0x6a2000});
+  const body=new T.Mesh(new T.SphereGeometry(.045,20,14),fm);body.scale.set(1.5,1,.7);fish.add(body);
+  const tail=new T.Mesh(new T.ConeGeometry(.04,.06,12),M({color:0xf59a4a,roughness:.45}));tail.rotation.z=Math.PI/2;tail.scale.z=.3;tail.position.x=-.09;fish.add(tail);fish.userData.tail=tail;
+  const eye=new T.Mesh(new T.SphereGeometry(.008,8,6),M({color:0x1a1a1a}));eye.position.set(.045,.012,.026);fish.add(eye);const eye2=eye.clone();eye2.position.z=-.026;fish.add(eye2);
+  fish.traverse(o=>{if(o.material){o.material.transparent=true;o.renderOrder=4}});fish.scale.setScalar(1.35);fish.userData.cy=cy-.03;bowlG.add(fish);
+}shelf.add(bowlG);
+const lampG=new T.Group();lampG.position.set(1.05,H+.1,0);{const b=new T.Mesh(new T.CylinderGeometry(.1,.12,.04,20),M({color:0x2f2a24,metalness:.4}));b.position.y=.02;lampG.add(b);const a=new T.Mesh(new T.CylinderGeometry(.015,.015,.5,8),M({color:0x2f2a24,metalness:.4}));a.position.y=.27;lampG.add(a);const sh=new T.Mesh(new T.ConeGeometry(.2,.22,24,1,true),M({color:0x3d5a3a,side:T.DoubleSide}));sh.position.y=.56;lampG.add(sh);const bulb=new T.Mesh(new T.SphereGeometry(.05,12,8),new T.MeshBasicMaterial({color:0xfff1c6}));bulb.position.y=.49;lampG.add(bulb);const pl=new T.PointLight(0xffd8a0,.55,3.5);pl.position.y=.45;lampG.add(pl)}shelf.add(lampG);
+/* size + camera */
+const base=new T.Vector3();
+const fit=()=>{const w=hero.clientWidth,h=hero.clientHeight;rd.setSize(w,h,false);cam.aspect=w/h;
+  const narrow=w<760||w/h<1.15;cam.fov=narrow?40:34;
+  const tan=Math.tan(cam.fov*Math.PI/360);
+  const dist=Math.max((H+(narrow?4.6:2.0))/2/tan,(W+(narrow?.5:2.2))/2/tan/cam.aspect)*1.05;
+  shelf.position.x=narrow?0:Math.min(1.4,(cam.aspect-1)*1.2);
+  look.set(shelf.position.x*.6,narrow?3.55:2.05,0);
+  base.set(shelf.position.x*.35,narrow?3.4:2.3,dist);cam.updateProjectionMatrix()};
+addEventListener('resize',fit);fit();cam.position.copy(base);cam.lookAt(look);
+/* interaction */
+const ray=new T.Raycaster(),mp=new T.Vector2(-9,-9);let mx=0,my=0,hover=null,busy=false;const tip=document.getElementById('tip');
+const keyOf=o=>{while(o&&!o.userData.key)o=o.parent;return o};
+const toNdc=e=>{const r=cv.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1)};
+cv.addEventListener('pointermove',e=>{toNdc(e);mx=mp.x;my=mp.y;tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px'});
+cv.addEventListener('pointerleave',()=>mp.set(-9,-9));
+const pick=()=>{ray.setFromCamera(mp,cam);const r=ray.intersectObjects(hits,true);return r.length?keyOf(r[0].object):null};
+let anim=null;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const tween=(o,toP,toR,ms,done)=>{const fp=o.position.clone(),fr=o.rotation.clone(),t0=performance.now();anim={fn:now=>{const t=Math.min(1,(now-t0)/(still?1:ms)),e=ease(t);o.position.lerpVectors(fp,toP,e);o.rotation.set(fr.x+(toR.x-fr.x)*e,fr.y+(toR.y-fr.y)*e,fr.z+(toR.z-fr.z)*e);if(t>=1){anim=null;done&&done()}}}};
+const front=()=>{const dir=new T.Vector3().subVectors(look,cam.position).normalize();const wp=cam.position.clone().add(dir.multiplyScalar(2.6));wp.y-=.45;return shelf.worldToLocal(wp)};
+const openKey=k=>{const b=byK(k);if(!b||busy)return;const o=heroes[k];tip.classList.remove('on');
+  if(!o||b.href[0]==='#'){go(b.href);return}
+  busy=true;tween(o,front(),new T.Euler(.05,-Math.PI/2+.12,0),still?1:850);
+  setTimeout(()=>veil.classList.add('on'),still?0:520);
+  setTimeout(()=>go(b.href),still?0:1000)};
+cv.addEventListener('click',e=>{toNdc(e);const o=pick();if(o)openKey(o.userData.key)});
+addEventListener('pageshow',e=>{if(e.persisted){veil.classList.remove('on');busy=false;anim=null;Object.values(heroes).forEach(o=>{o.position.copy(o.userData.home);o.rotation.copy(o.userData.hrot)})}});
+/* only render while the hero is on screen */
+let vis=true;new IntersectionObserver(([en])=>{const was=vis;vis=en.isIntersecting;if(vis&&!was){clock.getDelta();requestAnimationFrame(loop)}}).observe(hero);
+const clock=new T.Clock();
+const loop=now=>{if(!vis)return;const dt=Math.min(clock.getDelta(),.05);
+  if(!anim){const o=pick();if(o!==hover){hover=o;cv.style.cursor=o?'pointer':'default';if(o){tip.textContent=o.userData.label;tip.classList.add('on')}else tip.classList.remove('on')}}
+  Object.values(heroes).forEach(o=>{if(busy)return;const tz=o===hover?.22:0;o.position.z+=(o.userData.home.z+tz-o.position.z)*.15});
+  const hv=Object.values(heroes);hits.forEach(o=>{if(!hv.includes(o)){const s=o===hover?1.06:1;o.scale.x+=(s-o.scale.x)*.15;o.scale.y=o.scale.z=o.scale.x}if(o.userData.wob&&!still)o.userData.wob.rotation.z=.12+Math.sin(now/900)*.08});
+  spinners.forEach(o=>o.userData.spin.rotation.y+=dt*.35);
+  if(fish){const t=still?0:now/1000,a=t*.7;fish.position.set(Math.cos(a)*.13,fish.userData.cy+Math.sin(t*1.3)*.025,Math.sin(a)*.13);fish.rotation.y=-a-Math.PI/2;fish.userData.tail.rotation.y=Math.sin(t*9)*.4}
+  if(anim)anim.fn(now);
+  const tx=base.x+(still?0:mx*.7),ty=base.y+(still?0:my*.35);cam.position.x+=(tx-cam.position.x)*.05;cam.position.y+=(ty-cam.position.y)*.05;cam.position.z+=(base.z-cam.position.z)*.05;cam.lookAt(look);
+  rd.render(scene,cam);requestAnimationFrame(loop)};
+requestAnimationFrame(loop);
+}catch(err){console.error(err);noGL()}};
+const fl=document.fonts?Promise.all(['600 40px Fraunces','italic 22px Fraunces','700 62px "DM Sans"'].map(f=>document.fonts.load(f).catch(()=>{}))):Promise.resolve();
+Promise.race([fl,new Promise(r=>setTimeout(r,2000))]).then(build);
+}
+}
 </script>
+<script src="site.js" defer></script>
 <script data-goatcounter="https://littlelemma.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
